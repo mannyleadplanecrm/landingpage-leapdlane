@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
 <body>
 
@@ -24,7 +26,7 @@
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="service.html" aria-label="Leadplane Service home"><svg aria-hidden="true"><use href="#mark"/></svg>Leadplane <span class="brand-tag">Service</span></a>
+    <a class="brand" href="service.html" aria-label="Leadplane Service home"><img class="brand-mark" src="assets/logo.png" alt="">eadplane <span class="brand-tag">Service</span></a>
     <ul class="nav-links">
       <li><a href="#problems">Problems we solve</a></li>
       <li><a href="#how">How it works</a></li>
@@ -267,19 +269,33 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Leadplane</a>
-        <p>Lead CRM and service desk for Indian dealers, from IndiaMART lead to AMC renewal.</p>
-        <a class="btn btn-ink btn-sm" href="contact.html?topic=demo" data-demo data-track="Footer: Book a demo">Book a 15-min demo</a>
+        <a class="brand foot-logo" href="index.html"><img class="brand-mark" src="assets/logo.png" alt=""><span>Leadplane</span></a>
+        <p class="foot-tag">Every lead, from the first enquiry to the renewal.</p>
+        <p class="foot-find">Write to us</p>
+        <a class="foot-mail" href="mailto:customerservice@leadplane.net">customerservice@leadplane.net</a>
+        <div class="foot-card">
+          <p>© 2026 Leadplane.<br>All rights reserved.</p>
+          <p>Made in India, for dealers.</p>
+        </div>
       </div>
       <nav class="foot-cols" aria-label="Footer">
         <div>
           <p class="foot-h">Product</p>
           <ul>
-            <li><a href="index.html">Sales CRM</a></li>
-            <li><a href="service.html">Service management</a></li>
+            <li><a href="index.html#followup">Leads and follow-up</a></li>
+            <li><a href="index.html#meetings">Meetings map</a></li>
+            <li><a href="index.html#reports">Reports</a></li>
             <li><a href="index.html#pricing">Pricing</a></li>
-            <li><a href="#savings">Savings calculator</a></li>
             <li><a href="index.html#compare">Compare</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot-h">Service</p>
+          <ul>
+            <li><a href="#how">How service works</a></li>
+            <li><a href="#amc">AMC on UPI AutoPay</a></li>
+            <li><a href="#savings">Service savings</a></li>
+            <li><a href="index.html">Sales CRM</a></li>
           </ul>
         </div>
         <div>
@@ -287,7 +303,7 @@
           <ul>
             <li><a href="contact.html">Contact us</a></li>
             <li><a href="careers.html">Careers</a></li>
-            <li><a href="contact.html?topic=demo" data-demo>Book a demo call</a></li>
+            <li><a href="contact.html?topic=demo" data-demo>Book a demo</a></li>
             <li><a href="contact.html?topic=sales">Talk to sales</a></li>
           </ul>
         </div>
@@ -297,15 +313,12 @@
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#ask">Ask a question</a></li>
             <li><a href="contact.html?topic=support">Support</a></li>
-            <li><a href="mailto:customerservice@leadplane.net">customerservice@leadplane.net</a></li>
+            <li><a href="mailto:customerservice@leadplane.net">Email us</a></li>
           </ul>
         </div>
       </nav>
     </div>
-    <div class="foot-bottom">
-      <p>© 2026 Leadplane. Lead CRM and service desk for Indian dealers.</p>
-      <p>Made in India</p>
-    </div>
+    <p class="foot-word" aria-hidden="true">Leadplane</p>
   </div>
 </footer>
 
