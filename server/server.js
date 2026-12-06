@@ -235,16 +235,10 @@ app.get('/assets/config.js', (req, res) => {
 
 app.use(express.static(PUBLIC_DIR, {
   extensions: ['html'],
-  setHeaders: (res, filePath) => {
-    const isAsset = filePath.includes(`${path.sep}assets${path.sep}`);
-    const isHtml = filePath.endsWith('.html');
-    if (IS_PROD && isAsset) {
-      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    } else if (!isHtml && isAsset) {
-      res.setHeader('Cache-Control', 'no-cache');
-    } else {
-      res.setHeader('Cache-Control', 'no-cache');
-    }
+  setHeaders: (res) => {
+    // Filenames are not hashed, so a year-long immutable cache keeps the
+    // previous stylesheet after a deploy. Revalidate on every load instead.
+    res.setHeader('Cache-Control', 'no-cache');
   }
 }));
 
