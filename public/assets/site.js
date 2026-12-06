@@ -30,7 +30,7 @@
     var heroAnimated = root.classList.contains('js'); // the home page animates its own hero on load
     var TARGETS = [
       'main h1', 'main h2', '.lede', '.hero .actions', '.hero .fine', '.hero .stage',
-      '.sources-lead', '.sources-list',
+      '.pull-copy > p',
       '.section-head > p', '.reports-head > p', '.pricing-head > p', '.compare-head > p', '.page-head > p',
       '.feature-copy .body', '.faq-copy .body', '.facts > div', '.tabs .tab', '.more',
       '.problem', '.step', '.built-for span', '.price-controls > *', '.plan', '.enterprise',

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leadplane: lead CRM for Indian dealers, from IndiaMART lead to AMC renewal</title>
-<meta name="description" content="Leadplane pulls in leads from IndiaMART, WhatsApp, Meta and more, assigns them to your salespeople, reminds them to follow up, maps every meeting and reports on what's selling. Free for life up to 25 leads a month.">
+<meta name="description" content="Leadplane AI transfers every lead, assigns it to the right salesperson and follows up until it's closed. A free CRM, free forever, to help you understand our services.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -60,18 +60,18 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <a class="eyebrow" href="service.html" data-track="Hero: Service CRM pill"><span class="eb-tag">New</span><span>Service CRM<span class="eb-more"> with AMC renewals on UPI AutoPay</span></span><span class="eb-arrow" aria-hidden="true">&rarr;</span></a>
-        <h1 id="hero-title">Every lead, from every source, assigned and followed up automatically.</h1>
-        <p class="lede">Leadplane pulls in leads from IndiaMART, WhatsApp, Meta and the other places your customers find you. Each one goes straight to the right salesperson, who gets reminded to call, meet and report back.</p>
+        <h1 id="hero-title">Every lead, transferred, assigned and followed up by AI.</h1>
+        <p class="lede">Leadplane AI pulls in leads from IndiaMART, WhatsApp, Meta and the other places your customers find you. It transfers each one to the right salesperson and follows up until they call, meet and report back.</p>
         <ul class="hero-points">
-          <li><svg aria-hidden="true"><use href="#check"/></svg>Leads assigned and on the salesperson's WhatsApp in under a minute</li>
-          <li><svg aria-hidden="true"><use href="#check"/></svg>Follow-up reminders until every lead is called, met or closed</li>
+          <li><svg aria-hidden="true"><use href="#check"/></svg>AI transfers the lead, assigns it, and sends it on WhatsApp in under a minute</li>
+          <li><svg aria-hidden="true"><use href="#check"/></svg>Follow-up continues until every lead is called, met or closed</li>
           <li><svg aria-hidden="true"><use href="#check"/></svg>After the sale, service visits and AMC renewals run on their own</li>
         </ul>
         <div class="actions">
           <a class="btn btn-ink" href="http://localhost:3005" data-signup>Start free</a>
           <a class="btn btn-ghost" href="contact.html?topic=demo" data-demo data-track="Hero: Book a demo">Book a 15-min demo</a>
         </div>
-        <p class="fine">Free for life up to 25 leads a month. No card needed. <a href="#pricing">See pricing</a></p>
+        <p class="fine">A free CRM, free forever, to help you understand our services.</p>
       </div>
 
       <div class="stage feed-stage" id="journey-stage">
@@ -157,12 +157,77 @@
     </div>
   </section>
 
-  <!-- Sources -->
-  <section class="sources" aria-label="Lead sources">
+  <!-- Sources falling into one place -->
+  <section class="pull" aria-labelledby="pull-title">
+    <canvas class="spacetime" id="spacetime" aria-hidden="true"></canvas>
+    <div class="wrap pull-grid">
+      <div class="pull-copy">
+        <p class="p-kicker">Sources</p>
+        <h2 id="pull-title">Every lead, drawn into one place.</h2>
+        <p>IndiaMART, WhatsApp, Meta, JustDial, TradeIndia, your website and your inbox. Each lead falls into Leadplane on its own, ready to assign and follow up.</p>
+      </div>
+      <div class="well" id="lead-well" role="img" aria-label="Leads from IndiaMART, WhatsApp, Facebook, Instagram, JustDial, TradeIndia, the website and email fall into the centre.">
+        <ul class="well-names" aria-hidden="true">
+          <li style="--a:-90deg">IndiaMART</li>
+          <li style="--a:-45deg">WhatsApp</li>
+          <li style="--a:0deg">Facebook</li>
+          <li style="--a:45deg">Instagram</li>
+          <li style="--a:90deg">JustDial</li>
+          <li style="--a:135deg">TradeIndia</li>
+          <li style="--a:180deg">Website</li>
+          <li style="--a:225deg">Email</li>
+        </ul>
+        <div class="well-pit">
+          <div class="well-field" id="well-field" aria-hidden="true"></div>
+          <div class="well-core" id="well-core" aria-hidden="true"><img src="assets/logo.png" alt="" width="36" height="28"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reports -->
+  <section class="feature reports-after-pull" id="reports" aria-labelledby="reports-title">
     <div class="wrap">
-      <div>
-        <p class="sources-lead">Leads arrive on their own from</p>
-        <p class="sources-list">IndiaMART, WhatsApp, Facebook and Instagram ads, JustDial, TradeIndia, website forms and your email inbox.</p>
+      <div class="reports-head">
+        <h2 id="reports-title">Know what's selling, and who's selling it</h2>
+        <p>The lead dashboard shows where leads come from and how fast your team responds. Reports add trends over time, your sales heroes and the drivers behind won deals.</p>
+      </div>
+
+      <div class="panel dash reveal" id="dash">
+        <div class="dash-top">
+          <div><h3>Sales dashboard</h3><p>Example data for a dealer with three salespeople</p></div>
+          <div class="seg" role="group" aria-label="Period">
+            <button type="button" data-period="month" aria-pressed="true">This month</button>
+            <button type="button" data-period="quarter" aria-pressed="false">This quarter</button>
+          </div>
+        </div>
+        <dl class="kpis">
+          <div class="kpi"><dt>Leads</dt><dd><span id="k-leads">418</span><small id="k-leads-sub">from 6 sources</small></dd></div>
+          <div class="kpi"><dt>Assigned within 5 minutes</dt><dd><span id="k-fast">97%</span><small>of all leads</small></dd></div>
+          <div class="kpi"><dt>Meetings</dt><dd><span id="k-meet">136</span><small id="k-meet-sub">92% checked in on site</small></dd></div>
+          <div class="kpi"><dt>Won</dt><dd><span id="k-won">47</span><small id="k-won-sub">₹38.6 lakh in orders</small></dd></div>
+        </dl>
+        <div class="dash-grid">
+          <div class="chart-box" id="chart-box">
+            <p class="box-title">Leads per week, by source</p>
+            <div class="legend" id="legend"></div>
+            <div class="chart" id="chart"></div>
+            <div class="tip" id="tip" role="tooltip"></div>
+            <table class="sr-only" id="chart-table"></table>
+          </div>
+          <div class="heroes-box">
+            <p class="box-title">Heroes</p>
+            <ol class="heroes" id="heroes"></ol>
+          </div>
+        </div>
+        <div class="drivers">
+          <p class="box-title">Leading sales drivers</p>
+          <ul>
+            <li>Leads called within 15 minutes were won 2.3 times as often as leads called later.<span>Response time</span></li>
+            <li>Site visits converted at 34%, against 19% for phone calls alone.<span>Meeting type</span></li>
+            <li>IndiaMART leads from Whitefield and HSR Layout closed fastest, in 6 days on average.<span>Source and area</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -310,53 +375,6 @@
         </div>
         <div class="meet-card" id="meet-card" aria-live="polite"></div>
         <div class="map-legend" aria-hidden="true"><span><i class="lg-dot"></i>Checked in</span><span><i class="lg-ring"></i>Upcoming</span><span>Illustrative map, not to scale</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Reports -->
-  <section class="feature" id="reports" aria-labelledby="reports-title">
-    <div class="wrap">
-      <div class="reports-head">
-        <h2 id="reports-title">Know what's selling, and who's selling it</h2>
-        <p>The lead dashboard shows where leads come from and how fast your team responds. Reports add trends over time, your sales heroes and the drivers behind won deals.</p>
-      </div>
-
-      <div class="panel dash reveal" id="dash">
-        <div class="dash-top">
-          <div><h3>Sales dashboard</h3><p>Example data for a dealer with three salespeople</p></div>
-          <div class="seg" role="group" aria-label="Period">
-            <button type="button" data-period="month" aria-pressed="true">This month</button>
-            <button type="button" data-period="quarter" aria-pressed="false">This quarter</button>
-          </div>
-        </div>
-        <dl class="kpis">
-          <div class="kpi"><dt>Leads</dt><dd><span id="k-leads">418</span><small id="k-leads-sub">from 6 sources</small></dd></div>
-          <div class="kpi"><dt>Assigned within 5 minutes</dt><dd><span id="k-fast">97%</span><small>of all leads</small></dd></div>
-          <div class="kpi"><dt>Meetings</dt><dd><span id="k-meet">136</span><small id="k-meet-sub">92% checked in on site</small></dd></div>
-          <div class="kpi"><dt>Won</dt><dd><span id="k-won">47</span><small id="k-won-sub">₹38.6 lakh in orders</small></dd></div>
-        </dl>
-        <div class="dash-grid">
-          <div class="chart-box" id="chart-box">
-            <p class="box-title">Leads per week, by source</p>
-            <div class="legend" id="legend"></div>
-            <div class="chart" id="chart"></div>
-            <div class="tip" id="tip" role="tooltip"></div>
-            <table class="sr-only" id="chart-table"></table>
-          </div>
-          <div class="heroes-box">
-            <p class="box-title">Heroes</p>
-            <ol class="heroes" id="heroes"></ol>
-          </div>
-        </div>
-        <div class="drivers">
-          <p class="box-title">Leading sales drivers</p>
-          <ul>
-            <li>Leads called within 15 minutes were won 2.3 times as often as leads called later.<span>Response time</span></li>
-            <li>Site visits converted at 34%, against 19% for phone calls alone.<span>Meeting type</span></li>
-            <li>IndiaMART leads from Whitefield and HSR Layout closed fastest, in 6 days on average.<span>Source and area</span></li>
-          </ul>
-        </div>
       </div>
     </div>
   </section>
@@ -1527,6 +1545,249 @@
       }, j * gap);
     });
   });
+
+  /* ---------- Leads falling into the centre ---------- */
+  (function () {
+    var field = $('well-field'), core = $('well-core');
+    if (!field) return;
+    var leads = [
+      { src: 'IndiaMART', who: 'Rahul Mehta', c: 'var(--s1)' },
+      { src: 'WhatsApp', who: 'Sneha Kulkarni', c: 'var(--s2)' },
+      { src: 'Facebook', who: 'Mohammed Irfan', c: 'var(--s3)' },
+      { src: 'Instagram', who: 'Fatima Sheikh', c: 'var(--s4)' },
+      { src: 'JustDial', who: 'Kavya Reddy', c: 'var(--leaf)' },
+      { src: 'TradeIndia', who: 'Deepak Gowda', c: 'var(--marigold)' },
+      { src: 'Website', who: 'Priya Nair', c: 'var(--s3)' },
+      { src: 'Email', who: 'Arvind Rao', c: 'var(--s2)' }
+    ];
+    // Space-time is drawn as a funnel: a tilted plane (squashed by TILT) whose height
+    // dips smoothly toward the centre, z = -lift * a^2 / (r^2 + a^2). No singularity,
+    // so the surface and its shading stay continuous all the way down.
+    var TILT = 0.36;
+    var HORIZON = 0.1;
+    var section = document.querySelector('.pull'), canvas = $('spacetime');
+
+    function geo() {
+      var R = field.clientWidth * 0.44;
+      return { R: R, a: R * 0.26, lift: R * 0.42 };
+    }
+    var THROAT = 0.5;
+    function throatDrop(g) { return g.lift * THROAT * THROAT / (THROAT * THROAT + 1); }
+    function project(theta, r, g) {
+      return {
+        x: Math.cos(theta) * r,
+        y: Math.sin(theta) * r * TILT - g.lift * (r * r) / (r * r + g.a * g.a)
+      };
+    }
+    function frameAt(theta, r, R) {
+      var g = geo(), p = project(theta, r, g), y = p.y + throatDrop(g);
+      var s = (0.45 + 0.6 * (r / R)) * (1 + 0.1 * Math.sin(theta));
+      return 'translate3d(' + p.x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
+    }
+
+    var st = { phase: 0, rot: 0, last: 0, raf: 0, w: 0, h: 0, dpr: 1, cx: 0, cy: 0 };
+    function smooth(e0, e1, x) { var t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); }
+    function sizeCanvas() {
+      if (!canvas) return;
+      var rect = section.getBoundingClientRect(), c = field.getBoundingClientRect();
+      st.dpr = Math.min(2, window.devicePixelRatio || 1);
+      st.w = rect.width; st.h = rect.height;
+      canvas.width = Math.round(st.w * st.dpr); canvas.height = Math.round(st.h * st.dpr);
+      st.cx = c.left + c.width / 2 - rect.left;
+      // The funnel ends on a ring at r = THROAT * a; shift it so that ring is centred on the core point (top: 62%).
+      st.cy = c.top + c.height * 0.62 - rect.top + throatDrop(geo());
+    }
+    function drawSpacetime() {
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d'), g = geo(), W = st.w, H = st.h, cx = st.cx, cy = st.cy;
+      ctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over';
+
+      // Gradual shading toward the bottom of the well, no hard edge.
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, 0.55);
+      var shade = ctx.createRadialGradient(0, 0, 0, 0, 0, g.a * 6);
+      shade.addColorStop(0, 'rgba(36,34,29,0.16)');
+      shade.addColorStop(0.18, 'rgba(36,34,29,0.09)');
+      shade.addColorStop(0.45, 'rgba(36,34,29,0.035)');
+      shade.addColorStop(1, 'rgba(36,34,29,0)');
+      ctx.fillStyle = shade;
+      ctx.fillRect(-g.a * 6, -g.a * 6, g.a * 12, g.a * 12);
+      ctx.restore();
+
+      var rMin = g.a * THROAT;
+      var rMax = Math.max(cx, W - cx, (cy + 60) / TILT, (H - cy + 60) / TILT) * 1.05;
+      ctx.lineWidth = 1;
+
+      // Rings flow inward; spacing tightens toward the centre so they accelerate as they fall.
+      var N = 30;
+      for (var i = 0; i < N; i++) {
+        var u = ((i + st.phase) % N + N) % N / N;
+        var r = rMin + (rMax - rMin) * Math.pow(u, 2.1);
+        var alpha = 0.2 * smooth(0, 0.015, u) * (1 - smooth(0.6, 1, u));
+        if (alpha < 0.004) continue;
+        ctx.strokeStyle = 'rgba(36,34,29,' + alpha.toFixed(3) + ')';
+        ctx.beginPath();
+        for (var k = 0; k <= 120; k++) {
+          var th = k / 120 * Math.PI * 2, p = project(th, r, g);
+          if (k) ctx.lineTo(cx + p.x, cy + p.y); else ctx.moveTo(cx + p.x, cy + p.y);
+        }
+        ctx.stroke();
+      }
+
+      // Radial lines, drawn in short pieces so each fades smoothly with radius.
+      var S = 36, PIECES = 14;
+      for (var s = 0; s < S; s++) {
+        var th0 = st.rot + s / S * Math.PI * 2;
+        for (var q = 0; q < PIECES; q++) {
+          var u0 = q / PIECES, u1 = (q + 1) / PIECES, um = (u0 + u1) / 2;
+          var a2 = 0.16 * (1 - smooth(0.55, 1, um));
+          if (a2 < 0.004) continue;
+          ctx.strokeStyle = 'rgba(36,34,29,' + a2.toFixed(3) + ')';
+          ctx.beginPath();
+          for (var m = 0; m <= 6; m++) {
+            var uu = u0 + (u1 - u0) * m / 6;
+            var rr = rMin + (rMax - rMin) * Math.pow(uu, 2.1);
+            var twist = th0 + 0.5 * (1 - uu) * (1 - uu);
+            var pp = project(twist, rr, g);
+            if (m) ctx.lineTo(cx + pp.x, cy + pp.y); else ctx.moveTo(cx + pp.x, cy + pp.y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      // Fade the field out behind the copy and toward the section edges.
+      ctx.globalCompositeOperation = 'destination-in';
+      var lx = ctx.createLinearGradient(0, 0, W, 0);
+      lx.addColorStop(0, 'rgba(0,0,0,0)');
+      lx.addColorStop(Math.min(0.9, Math.max(0.05, (cx - g.R * 1.35) / W)), 'rgba(0,0,0,0)');
+      lx.addColorStop(Math.min(0.95, Math.max(0.1, (cx - g.R * 0.6) / W)), 'rgba(0,0,0,1)');
+      lx.addColorStop(1, 'rgba(0,0,0,1)');
+      ctx.fillStyle = lx;
+      ctx.fillRect(0, 0, W, H);
+      var ly = ctx.createLinearGradient(0, 0, 0, H);
+      ly.addColorStop(0, 'rgba(0,0,0,0)');
+      ly.addColorStop(0.16, 'rgba(0,0,0,1)');
+      ly.addColorStop(0.86, 'rgba(0,0,0,1)');
+      ly.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = ly;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    function tickSpacetime(now) {
+      var dt = st.last ? Math.min(0.05, (now - st.last) / 1000) : 0;
+      st.last = now;
+      st.phase -= dt * 0.32;
+      st.rot += dt * 0.025;
+      drawSpacetime();
+      st.raf = requestAnimationFrame(tickSpacetime);
+    }
+    function runSpacetime(on) {
+      if (reduce || !canvas) return;
+      if (on && !st.raf) { st.last = 0; st.raf = requestAnimationFrame(tickSpacetime); }
+      if (!on && st.raf) { cancelAnimationFrame(st.raf); st.raf = 0; }
+    }
+    sizeCanvas();
+    drawSpacetime();
+    if ('ResizeObserver' in window && canvas) {
+      new ResizeObserver(function () { sizeCanvas(); drawSpacetime(); }).observe(section);
+    }
+
+    // Inspiral: radius decays toward the horizon while angular momentum is conserved,
+    // so angular speed grows as 1/r^2 and the plunge accelerates on its own.
+    function inspiral(theta0, R) {
+      // Integrated in units of the well radius, then scaled to pixels.
+      var r0 = 0.92, dt = 1 / 240, t = 0, r = r0, theta = theta0, vr = -0.03;
+      var L = r0 * r0 * 0.4;
+      var pts = [];
+      while (r > HORIZON && t < 10) {
+        vr -= (0.04 / (r * r)) * dt;
+        vr *= 0.998;
+        r += vr * dt;
+        theta += (L / (r * r)) * dt;
+        t += dt;
+        pts.push({ t: t, r: Math.max(r, HORIZON) * R, theta: theta });
+      }
+      return pts;
+    }
+
+    function mote(lead) {
+      var el = document.createElement('div');
+      el.className = 'mote';
+      el.innerHTML = '<span class="mote-card"><i></i><b></b></span>';
+      el.querySelector('i').style.background = lead.c;
+      el.querySelector('b').textContent = lead.who;
+      return el;
+    }
+    if (reduce) {
+      var Rs = field.clientWidth * 0.44;
+      leads.forEach(function (lead, i) {
+        var a = (-90 + i * 45) * Math.PI / 180;
+        var el = mote(lead);
+        el.style.transform = frameAt(a, Rs * (0.4 + (i % 3) * 0.18), Rs);
+        el.style.zIndex = Math.sin(a) > 0 ? 5 : 1;
+        field.appendChild(el);
+      });
+      return;
+    }
+    var n = 0, timer = 0, seen = false;
+    function drop() {
+      var lead = leads[n % leads.length];
+      var a0 = (-90 + ((n * 3) % leads.length) * 45) * Math.PI / 180;
+      n++;
+      var R = field.clientWidth * 0.44;
+      var pts = inspiral(a0, R);
+      if (!pts.length) return;
+      var T = pts[pts.length - 1].t;
+      var el = mote(lead);
+      field.appendChild(el);
+      // A lead is absorbed the moment its card reaches the logo's rim.
+      var g = geo(), f = field.getBoundingClientRect(), k = core.getBoundingClientRect();
+      var lx = k.left + k.width / 2 - (f.left + f.width / 2);
+      var ly = k.top + k.height / 2 - (f.top + f.height * 0.62);
+      var reach = k.width / 2 + 10;
+      var hit = pts.length - 1;
+      for (var j = 0; j < pts.length; j++) {
+        if (pts[j].r > R * 0.35) continue;
+        var q = project(pts[j].theta, pts[j].r, g);
+        if (Math.hypot(q.x - lx, q.y + throatDrop(g) - ly) < reach) { hit = j; break; }
+      }
+      var tHit = pts[hit].t * 1000, ABSORB = 280, D = tHit + ABSORB;
+      var frames = [], every = Math.max(1, Math.floor(hit / 90));
+      for (var i = 0; i <= hit; i += every) {
+        var p = pts[i];
+        frames.push({
+          offset: p.t * 1000 / D,
+          transform: frameAt(p.theta, p.r, R),
+          opacity: +Math.min(1, p.t / (T * 0.08)).toFixed(3),
+          zIndex: 5
+        });
+      }
+      frames[0].offset = 0;
+      var h = pts[hit];
+      frames.push({ offset: tHit / D, transform: frameAt(h.theta, h.r, R), opacity: 1, zIndex: 5 });
+      frames.push({ offset: 1, transform: 'translate3d(' + lx.toFixed(2) + 'px,' + ly.toFixed(2) + 'px,0) scale(0.1)', opacity: 0, zIndex: 3 });
+      var anim = el.animate(frames, { duration: Math.round(D), easing: 'linear', fill: 'forwards' });
+      anim.onfinish = function () {
+        el.remove();
+        if (core && core.animate) core.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      };
+    }
+    function arm(on) {
+      runSpacetime(on);
+      if (on && !timer) { drop(); timer = setInterval(drop, 1300); }
+      if (!on && timer) { clearInterval(timer); timer = 0; }
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        seen = entries[0].isIntersecting;
+        arm(seen && !document.hidden);
+      }, { threshold: 0.15 }).observe(section);
+    } else arm(true);
+    document.addEventListener('visibilitychange', function () { arm(seen && !document.hidden); });
+  })();
 
   /* ---------- Reveals ---------- */
   function onReveal(el) {
