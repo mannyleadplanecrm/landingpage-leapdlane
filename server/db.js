@@ -2,7 +2,17 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 
-const file = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'leadplane.db');
+function resolveDbPath() {
+  if (process.env.DB_PATH) return process.env.DB_PATH;
+  const mount = process.env.RAILWAY_VOLUME_MOUNT_PATH;
+  if (mount) return path.join(mount, 'leadplane.db');
+  if (process.env.RAILWAY_ENVIRONMENT || process.env.NODE_ENV === 'production') {
+    return '/data/leadplane.db';
+  }
+  return path.join(__dirname, '..', 'data', 'leadplane.db');
+}
+
+const file = resolveDbPath();
 fs.mkdirSync(path.dirname(file), { recursive: true });
 
 const db = new DatabaseSync(file);
@@ -135,11 +145,16 @@ function listEvents(days) {
     .all(`-${days} days`);
 }
 
+function close() {
+  db.close();
+}
+
 module.exports = {
   saveEvents,
   saveSubmission,
   markEmailed: (id) => markEmailed.run(id),
   summary,
   listSubmissions,
-  listEvents
+  listEvents,
+  close
 };

@@ -9,12 +9,15 @@ const mailer = require('./mailer');
 
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
+const IS_PROD = process.env.NODE_ENV === 'production' || Boolean(process.env.RAILWAY_ENVIRONMENT);
 
 const app = express();
 app.disable('x-powered-by');
-if (process.env.TRUST_PROXY) {
+if (process.env.TRUST_PROXY !== undefined) {
   const v = process.env.TRUST_PROXY;
   app.set('trust proxy', /^\d+$/.test(v) ? Number(v) : v);
+} else if (IS_PROD) {
+  app.set('trust proxy', 1);
 }
 
 app.use((req, res, next) => {
@@ -210,13 +213,39 @@ function toCsv(rows) {
   return '\uFEFF' + [cols.join(','), ...rows.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\r\n');
 }
 
+/* ---------- Runtime config (env-driven for Railway) ---------- */
+
+app.get('/health', (req, res) => {
+  res.status(200).json({ ok: true, service: 'leadplane-site' });
+});
+
+app.get('/assets/config.js', (req, res) => {
+  const signupUrl = process.env.SIGNUP_URL || 'http://localhost:3005';
+  const calendlyUrl = process.env.CALENDLY_URL || '';
+  res.type('application/javascript').set('Cache-Control', 'no-cache');
+  res.send(
+    `window.LEADPLANE = {\n` +
+    `  signupUrl: ${JSON.stringify(signupUrl)},\n` +
+    `  calendlyUrl: ${JSON.stringify(calendlyUrl)}\n` +
+    `};\n`
+  );
+});
+
 /* ---------- Static site ---------- */
 
-// no-cache makes browsers revalidate with the ETag on every load, so edits show up immediately
-// while unchanged files still come back as a cheap 304.
 app.use(express.static(PUBLIC_DIR, {
   extensions: ['html'],
-  setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache')
+  setHeaders: (res, filePath) => {
+    const isAsset = filePath.includes(`${path.sep}assets${path.sep}`);
+    const isHtml = filePath.endsWith('.html');
+    if (IS_PROD && isAsset) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (!isHtml && isAsset) {
+      res.setHeader('Cache-Control', 'no-cache');
+    } else {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  }
 }));
 
 app.use('/api', (req, res) => res.status(404).json({ ok: false, error: 'Not found' }));
@@ -230,4 +259,21 @@ app.use((err, req, res, next) => {
   res.status(500).json({ ok: false, error: 'Something went wrong. Please try again.' });
 });
 
-app.listen(PORT, () => console.log(`Leadplane running at http://localhost:${PORT}`));
+const server = app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Leadplane running on port ${PORT} (${IS_PROD ? 'production' : 'development'})`);
+  if (IS_PROD && !process.env.ADMIN_TOKEN) {
+    console.warn('[config] ADMIN_TOKEN is not set; /admin.html API will stay disabled.');
+  }
+});
+
+function shutdown(signal) {
+  console.log(`${signal}: shutting down`);
+  server.close(() => {
+    try { db.close(); } catch { /* ignore */ }
+    process.exit(0);
+  });
+  setTimeout(() => process.exit(1), 10_000).unref();
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
