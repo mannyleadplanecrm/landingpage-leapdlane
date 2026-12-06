@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers at Leadplane</title>
+<meta name="description" content="Help Indian dealers turn every lead into a sale. Apply to join the Leadplane team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 26 26">
+    <circle cx="13" cy="13" r="11.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M13 6.5V13l4.5 2.75" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="Leadplane home"><svg aria-hidden="true"><use href="#mark"/></svg>Leadplane</a>
+    <ul class="nav-links">
+      <li><a href="index.html#followup">Leads</a></li>
+      <li><a href="index.html#meetings">Meetings</a></li>
+      <li><a href="index.html#reports">Reports</a></li>
+      <li><a href="service.html">Service</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+    </ul>
+    <a class="btn btn-ink btn-sm" href="http://localhost:3005" data-signup>Start free</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="page" id="careers" aria-labelledby="careers-title">
+    <div class="wrap">
+      <div class="page-head">
+        <h1 id="careers-title">Help Indian dealers sell more</h1>
+        <p>We're building the CRM that dealers across India actually use, from the first IndiaMART lead to the fifth AMC renewal. If that sounds like work you'd enjoy, tell us about yourself.</p>
+      </div>
+
+      <div class="page-grid">
+        <div class="panel">
+          <form class="form" id="careers-form" action="/api/careers" method="post" data-api="/api/careers" data-track="Careers application" data-success="Thanks for applying. We read every application and will be in touch by email.">
+            <div class="form-row">
+              <div class="field"><label for="j-name">Name</label><input id="j-name" name="name" autocomplete="name" required maxlength="120"></div>
+              <div class="field"><label for="j-email">Email</label><input id="j-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="j-phone">Phone <small>(optional)</small></label><input id="j-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></div>
+              <div class="field">
+                <label for="j-role">Team</label>
+                <select id="j-role" name="role" required>
+                  <option value="Sales">Sales</option>
+                  <option value="Customer success">Customer success</option>
+                  <option value="Engineering">Engineering</option>
+                  <option value="Design">Design</option>
+                  <option value="Other">Something else</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="j-link">LinkedIn, portfolio or CV link <small>(optional)</small></label><input id="j-link" name="link" type="text" inputmode="url" maxlength="300" placeholder="linkedin.com/in/your-name"></div>
+            <div class="field"><label for="j-msg">Tell us about yourself</label><textarea id="j-msg" name="message" required maxlength="4000" rows="6" placeholder="What you've worked on, what you'd like to do here and where you're based."></textarea></div>
+            <div class="hp" aria-hidden="true"><label for="j-web">Website</label><input id="j-web" name="website" tabindex="-1" autocomplete="off"></div>
+            <div class="form-foot"><button class="btn btn-ink" type="submit">Send application</button><p class="status-msg" role="status"></p></div>
+          </form>
+        </div>
+
+        <div class="side">
+          <div class="owner">
+            <h3>Teams we hire for</h3>
+            <dl class="facts">
+              <div><dt>Sales and customer success</dt><dd>Help dealers set up, connect their lead sources and get their team using it every day.</dd></div>
+              <div><dt>Engineering and design</dt><dd>Build the integrations, WhatsApp flows and reports that dealers rely on.</dd></div>
+            </dl>
+          </div>
+          <div class="owner">
+            <h3>No team that fits?</h3>
+            <p>Apply anyway and pick "Something else". Tell us what you'd like to work on.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Leadplane</a>
+        <p>Lead CRM and service desk for Indian dealers, from IndiaMART lead to AMC renewal.</p>
+        <a class="btn btn-ink btn-sm" href="contact.html?topic=demo" data-demo data-track="Footer: Book a demo">Book a 15-min demo</a>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <p class="foot-h">Product</p>
+          <ul>
+            <li><a href="index.html#followup">Leads and follow-up</a></li>
+            <li><a href="index.html#meetings">Meetings map</a></li>
+            <li><a href="index.html#reports">Reports</a></li>
+            <li><a href="service.html">Service management</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="index.html#savings">Savings calculator</a></li>
+            <li><a href="index.html#compare">Compare</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot-h">Company</p>
+          <ul>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html?topic=demo" data-demo>Book a demo call</a></li>
+            <li><a href="contact.html?topic=sales">Talk to sales</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot-h">Help</p>
+          <ul>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="index.html#ask">Ask a question</a></li>
+            <li><a href="contact.html?topic=support">Support</a></li>
+            <li><a href="mailto:customerservice@leadplane.net">customerservice@leadplane.net</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Leadplane. Lead CRM and service desk for Indian dealers.</p>
+      <p>Made in India</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

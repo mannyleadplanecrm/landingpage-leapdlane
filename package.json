@@ -1,0 +1,19 @@
+{
+  "name": "leadplane-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Leadplane landing page with analytics, queries, contact and careers backend",
+  "main": "server/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.1"
+  }
+}

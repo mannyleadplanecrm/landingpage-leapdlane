@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndiaLeads: lead CRM for Indian dealers, from IndiaMART lead to AMC renewal</title>
+<meta name="description" content="IndiaLeads pulls in leads from IndiaMART, WhatsApp, Meta and more, assigns them to your salespeople, reminds them to follow up, maps every meeting and reports on what's selling. Free for life up to 25 leads a month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EEE5;
+  --oat:#E6DFD0;
+  --surface:#FFFCF6;
+  --ink:#24221D;
+  --ink-hover:#3B3830;
+  --muted:#645E53;
+  --line:#D8D0BF;
+  --hair:#ECE6D9;
+  --leaf:#2F6A54;
+  --leaf-soft:#DCEADF;
+  --marigold:#C98A1E;
+  --marigold-soft:#F3E2BF;
+  --sky-soft:#DCE6EC;
+  --error:#A63E2A;
+  /* chart + people colours, validated as a set */
+  --s1:#2A7D4F;
+  --s2:#D98E1C;
+  --s3:#3270B8;
+  --s4:#B04A78;
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r-lg:28px;
+  --r-md:18px;
+  --r-sm:12px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --pw:290px;
+  --ph:580px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:18px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+svg{display:block}
+p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-0.015em;margin:0;color:var(--ink)}
+h1{font-size:clamp(2.6rem,4.6vw,3.75rem);line-height:1.05;letter-spacing:-0.02em}
+h2{font-size:clamp(2rem,3.5vw,3rem);line-height:1.08}
+h3{font-size:1.3125rem;line-height:1.25}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:48px;padding:0 22px;border-radius:var(--r-sm);
+  font:500 16px/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;
+  border:1px solid transparent;
+  transition:background-color .2s,color .2s,border-color .2s,transform .15s,opacity .2s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--ink-hover)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{height:38px;padding:0 16px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+.link-btn{
+  background:none;border:0;padding:6px 2px;cursor:pointer;
+  font:500 15px var(--sans);color:var(--ink);
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;
+  transition:text-decoration-color .2s;
+}
+.link-btn:hover{text-decoration-color:var(--ink)}
+.fine{font-size:14px;color:var(--muted);line-height:1.5}
+
+/* Nav */
+.nav{
+  position:sticky;top:0;z-index:30;
+  background:rgba(242,238,229,.86);
+  -webkit-backdrop-filter:saturate(1.2) blur(12px);backdrop-filter:saturate(1.2) blur(12px);
+  border-bottom:1px solid transparent;transition:border-color .3s;
+}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:19px;letter-spacing:-0.01em}
+.brand svg{width:26px;height:26px}
+.nav-links{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:15px;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+
+/* Shared animation */
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.25}}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s var(--ease)}
+.js .reveal.in-view{opacity:1;transform:none}
+
+/* Hero */
+.hero{padding:64px 0 96px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.lede{margin-top:28px;font-size:1.1875rem;color:var(--muted);max-width:32em}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.hero .fine{margin-top:22px}
+.js .hero-copy > *{opacity:0;transform:translateY(10px);animation:rise .9s var(--ease) forwards}
+.js .hero-copy > :nth-child(2){animation-delay:.08s}
+.js .hero-copy > :nth-child(3){animation-delay:.16s}
+.js .hero-copy > :nth-child(4){animation-delay:.24s}
+
+.stage{position:relative;isolation:isolate;overflow:hidden;background:var(--oat);border-radius:var(--r-lg)}
+.feed-stage{padding:36px 32px 32px}
+.js .feed-stage{opacity:0;transform:translateY(12px);animation:rise 1s .1s var(--ease) forwards}
+.feed{background:var(--surface);border-radius:var(--r-md);overflow:hidden;box-shadow:0 30px 50px -38px rgba(70,52,20,.5)}
+.feed-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--hair)}
+.feed-head strong{font-size:15px;font-weight:600}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--s1);animation:pulse 1.6s ease-in-out infinite}
+.feed-list{list-style:none;margin:0;padding:0;height:368px;overflow:hidden}
+.lead{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s var(--ease),opacity .45s ease}
+.lead.enter{grid-template-rows:0fr;opacity:0}
+.lead-clip{min-height:0;overflow:hidden}
+.lead-inner{
+  height:92px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:0 20px;border-bottom:1px solid var(--hair);
+}
+.lead.fresh .lead-inner{animation:fresh 2.6s ease}
+@keyframes fresh{from{background:#F8EFD9}to{background:transparent}}
+.lead-main{min-width:0}
+.lead-top{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.src{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.lead-main strong{display:block;margin-top:5px;font-size:15px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead-main p{font-size:14px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 20px 34px;font-size:13px;color:var(--muted)}
+.feed-foot .link-btn{font-size:13px}
+
+.assign-pill{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  min-width:96px;height:30px;padding:0 12px;border-radius:999px;
+  font-size:13px;font-weight:500;color:var(--muted);
+  border:1px dashed #C4B9A5;background:transparent;
+}
+.assign-pill.assigned{border-color:transparent;border-style:solid;color:var(--ink);animation:pill .45s var(--ease) both}
+@keyframes pill{from{transform:scale(.86);opacity:.2}to{transform:none;opacity:1}}
+.p-anita,.t-ramesh{background:var(--leaf-soft)}
+.p-vikram,.t-imran{background:var(--sky-soft)}
+.p-sana,.t-suresh{background:var(--marigold-soft)}
+
+.toast{
+  position:relative;z-index:2;margin:-20px 0 0 auto;width:min(340px,94%);
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--ink);color:var(--paper);border-radius:16px;padding:14px 16px;
+  box-shadow:0 24px 40px -26px rgba(0,0,0,.55);
+}
+.toast .avatar{background:var(--leaf)}
+.toast strong{display:block;font-size:13px;font-weight:600;line-height:1.3}
+.toast p{font-size:13px;line-height:1.4;color:#D9D3C6;margin-top:2px}
+.toast.bump{animation:pop .5s var(--ease)}
+
+.avatar{
+  width:34px;height:34px;border-radius:50%;flex:none;
+  display:grid;place-items:center;background:var(--leaf);color:#fff;
+  font-size:12px;font-weight:600;letter-spacing:.02em;
+}
+
+/* Sources line */
+.sources .wrap > div{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;
+  padding:40px 0 8px;border-top:1px solid var(--line);
+}
+.sources-lead{font-size:15px;color:var(--muted);padding-top:6px}
+.sources-list{font-family:var(--serif);font-size:clamp(1.4rem,2.3vw,1.85rem);line-height:1.3;max-width:27em}
+
+/* Feature sections */
+.feature{padding:128px 0 0}
+.feature-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px;align-items:center}
+.feature-grid.flip > .feature-copy{order:2}
+.feature-copy .body{margin-top:22px;color:var(--muted);max-width:31em}
+.facts{margin:36px 0 0}
+.facts > div{padding:18px 0;border-top:1px solid var(--line)}
+.facts dt{font-weight:600;font-size:16px}
+.facts dd{margin:4px 0 0;color:var(--muted);font-size:16px;max-width:30em}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
+
+/* Phone */
+.phone-stage{padding:40px 20px 28px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.dial{
+  position:absolute;z-index:-1;left:50%;top:calc(40px + var(--ph) / 2);
+  width:540px;height:540px;transform:translate(-50%,-50%);border-radius:50%;
+  background:repeating-conic-gradient(from -.35deg,#C6BBA6 0 .7deg,transparent .7deg 6deg);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 12px),#000 calc(100% - 11px));
+          mask:radial-gradient(closest-side,transparent calc(100% - 12px),#000 calc(100% - 11px));
+}
+.phone{
+  width:var(--pw);height:var(--ph);flex:none;
+  border-radius:44px;background:var(--ink);padding:9px;
+  box-shadow:0 40px 60px -40px rgba(70,52,20,.45);
+}
+.screen{height:100%;border-radius:36px;background:#EDE6D9;overflow:hidden;display:flex;flex-direction:column}
+.chat-head{display:flex;align-items:center;gap:10px;flex:none;padding:22px 16px 12px;background:var(--surface);border-bottom:1px solid var(--hair)}
+.chat-head strong{display:block;font-size:14px;font-weight:600;line-height:1.2}
+.chat-head div > span{font-size:12px;color:var(--muted)}
+.chat{flex:1;overflow-y:auto;padding:14px 12px 18px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
+.chat::-webkit-scrollbar{display:none}
+.msg{max-width:86%;padding:8px 10px 5px;border-radius:12px;font-size:13.5px;line-height:1.42;color:var(--ink)}
+.msg.in{align-self:flex-start;background:var(--surface);border-top-left-radius:4px;transform-origin:left bottom}
+.msg.out{align-self:flex-end;background:#D5E8D2;border-top-right-radius:4px;transform-origin:right bottom;min-width:56px}
+.msg time{display:block;text-align:right;font-size:10.5px;color:#8B8476;margin-top:2px;font-variant-numeric:tabular-nums}
+.msg b{font-weight:600}
+.day{align-self:center;margin:6px 0 2px;padding:3px 10px;border-radius:999px;font-size:11px;color:var(--muted);background:rgba(255,252,246,.75)}
+.js .chat [data-step]:not(.shown){display:none}
+.chat .shown{animation:pop .45s var(--ease) both}
+.typing{display:flex;gap:4px;padding:12px 12px;animation:pop .3s var(--ease) both}
+.typing span{width:6px;height:6px;border-radius:50%;background:#A59D8E;animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.quick{display:flex;flex-direction:column;gap:6px;align-self:flex-start;width:86%}
+.quick.shown{animation:pop .45s var(--ease) both}
+.quick button{
+  height:36px;border-radius:10px;border:0;background:var(--surface);cursor:pointer;
+  font:600 13.5px var(--sans);color:var(--leaf);transition:background-color .2s,opacity .2s;
+}
+.quick button:hover{background:#F3F8F3}
+.quick button[disabled]{opacity:.45;cursor:default}
+.status-chip{
+  display:inline-flex;align-items:center;gap:10px;max-width:100%;
+  background:var(--surface);border-radius:999px;padding:8px 16px 8px 13px;font-size:14px;line-height:1.3;
+}
+.chip-dot{width:8px;height:8px;border-radius:50%;background:var(--marigold);flex:none;transition:background-color .4s}
+.status-chip.done .chip-dot{background:var(--leaf)}
+.chip-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.chip-row .link-btn{font-size:14px}
+
+/* Map */
+.map-panel{padding:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line);background:transparent;cursor:pointer;
+  font:500 14px var(--sans);color:var(--ink);transition:background-color .2s,color .2s,border-color .2s;
+}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip i{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--surface)}
+.chip[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--ink)}
+.map-wrap{position:relative;margin-top:16px;border-radius:var(--r-md);overflow:hidden;background:#ECE6D8}
+.map-scroll{overflow-x:auto;scrollbar-width:none}
+.map-scroll::-webkit-scrollbar{display:none}
+.map{width:100%;height:auto;min-width:560px}
+.map-label{font:500 11px var(--sans);fill:#857E70}
+.pin{cursor:pointer;outline:none}
+.pin-in{transition:opacity .35s ease,transform .5s var(--ease)}
+.js .map-panel:not(.in-view) .pin-in{opacity:0;transform:translateY(-16px)}
+.pin.dim .pin-in{opacity:.16}
+.pin .halo{opacity:0;transition:opacity .3s}
+.pin.sel .halo,.pin:focus-visible .halo{opacity:1}
+.pin text{font:600 11px var(--sans);pointer-events:none}
+.meet-card{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--paper)}
+.meet-card .mc-time{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.meet-card .mc-time i{width:8px;height:8px;border-radius:50%}
+.meet-card strong{display:block;margin-top:3px;font-size:15px;font-weight:600}
+.meet-card .mc-check{display:flex;gap:7px;align-items:flex-start;margin-top:6px;font-size:13px;line-height:1.4;color:var(--ink)}
+.meet-card .mc-check svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--leaf)}
+.meet-card.swap{animation:panelIn .35s var(--ease)}
+.map-legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)}
+.map-legend span{display:inline-flex;align-items:center;gap:8px}
+.lg-dot{width:12px;height:12px;border-radius:50%;background:var(--muted)}
+.lg-ring{width:12px;height:12px;border-radius:50%;border:2px solid var(--muted)}
+
+/* Reports */
+.reports-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:end}
+.reports-head p{color:var(--muted);max-width:31em}
+.panel.dash{margin-top:56px;padding:0;overflow:hidden}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 28px;border-bottom:1px solid var(--hair)}
+.dash-top h3{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:0}
+.dash-top p{font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--paper);border-radius:10px;padding:3px}
+.seg button{height:32px;padding:0 14px;border:0;border-radius:8px;background:transparent;cursor:pointer;font:500 14px var(--sans);color:var(--muted);transition:background-color .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(36,34,29,.14)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-bottom:1px solid var(--hair)}
+.kpi{padding:22px 28px}
+.kpi + .kpi{border-left:1px solid var(--hair)}
+.kpi dt{font-size:14px;color:var(--muted)}
+.kpi dd{margin:6px 0 0;font-size:32px;font-weight:600;letter-spacing:-0.01em;line-height:1.1}
+.kpi small{display:block;font-size:13px;color:var(--muted);margin-top:4px;font-weight:400;letter-spacing:0}
+.dash-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.chart-box{position:relative;padding:22px 28px 18px;border-right:1px solid var(--hair)}
+.box-title{font-size:15px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:3px}
+.chart{margin-top:12px;height:220px}
+.chart .tick{font:400 11px var(--sans);fill:#857E70;font-variant-numeric:tabular-nums}
+.chart .col{transform-box:fill-box;transform-origin:50% 100%}
+.chart.grow .col{animation:grow .7s var(--ease) both;animation-delay:var(--d)}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+.chart .hit{fill:transparent;cursor:default;outline:none}
+.chart .hit:focus-visible{fill:rgba(36,34,29,.05)}
+.chart .hit:hover{fill:rgba(36,34,29,.035)}
+.tip{
+  position:absolute;z-index:3;pointer-events:none;min-width:168px;
+  background:var(--ink);color:var(--paper);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5;
+  opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;
+}
+.tip.on{opacity:1;transform:none}
+.tip strong{display:block;font-weight:600;margin-bottom:4px}
+.tip div{display:flex;align-items:center;gap:8px}
+.tip i{width:8px;height:8px;border-radius:2px;flex:none}
+.tip b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums;padding-left:14px}
+.tip .tot{border-top:1px solid rgba(255,255,255,.15);margin-top:4px;padding-top:4px}
+.heroes-box{padding:22px 28px}
+.heroes{list-style:none;margin:14px 0 0;padding:0}
+.heroes li{display:grid;grid-template-columns:22px 1fr auto;gap:4px 10px;align-items:baseline;padding:12px 0;border-top:1px solid var(--hair)}
+.heroes li:first-child{border-top:0}
+.heroes .rank{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.heroes .nm{font-size:15px;font-weight:600}
+.heroes .val{font-size:14px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.heroes .bar{grid-column:2 / 4;height:6px;border-radius:3px;background:var(--hair);overflow:hidden}
+.heroes .bar span{display:block;height:100%;border-radius:3px;background:var(--leaf);transition:width .7s var(--ease)}
+.heroes.swap li{animation:panelIn .45s var(--ease) both}
+.heroes.swap li:nth-child(2){animation-delay:.05s}
+.heroes.swap li:nth-child(3){animation-delay:.1s}
+.drivers{border-top:1px solid var(--hair);padding:22px 28px 26px}
+.drivers ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;margin:12px 0 0;padding:0}
+.drivers li{font-size:15px;line-height:1.5;padding-left:14px;border-left:2px solid var(--line)}
+.drivers li span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+
+/* Service tabs */
+#service .feature-grid{align-items:start}
+.tabs{margin-top:36px;border-bottom:1px solid var(--line)}
+.tab{
+  position:relative;display:block;width:100%;text-align:left;cursor:pointer;
+  background:none;border:0;border-top:1px solid var(--line);padding:18px 0 18px 20px;
+  font:inherit;color:var(--ink);
+}
+.tab::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:2px;border-radius:2px;background:transparent;transition:background-color .3s}
+.tab[aria-selected="true"]::before{background:var(--ink)}
+.tab strong{display:block;font-size:17px;font-weight:600;color:var(--muted);transition:color .2s}
+.tab:hover strong,.tab[aria-selected="true"] strong{color:var(--ink)}
+.tab-desc{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--ease),opacity .35s}
+.tab-desc > span{min-height:0;overflow:hidden;font-size:16px;color:var(--muted);max-width:30em}
+.tab[aria-selected="true"] .tab-desc{grid-template-rows:1fr;opacity:1}
+.tab-desc > span > span{display:block;padding-top:6px}
+.tab-panel:not([hidden]){animation:panelIn .5s var(--ease)}
+
+.board-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px}
+.board-head p{font-size:14px;color:var(--muted);margin-top:4px}
+.rows{list-style:none;margin:0;padding:0}
+.row{
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,.8fr) auto;
+  grid-template-areas:"who what due tech";
+  gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--hair);font-size:15px;
+}
+.row .who{grid-area:who}
+.row .what{grid-area:what}
+.row .due{grid-area:due;font-variant-numeric:tabular-nums}
+.row .tech{grid-area:tech}
+.row strong{display:block;font-weight:600}
+.row small{display:block;color:var(--muted);font-size:13px}
+.row .assign-pill{min-width:104px}
+.board-foot{margin-top:6px;padding-top:16px;border-top:1px solid var(--hair);font-size:14px;color:var(--muted)}
+
+.mandate-stage{padding:56px 24px;display:flex;justify-content:center}
+.mandate{width:100%;max-width:340px;background:var(--surface);border-radius:24px;padding:26px 24px 22px;box-shadow:0 30px 50px -36px rgba(70,52,20,.5)}
+.m-kicker{font-size:13px;color:var(--muted);text-align:center}
+.m-payee{display:flex;align-items:center;gap:12px;margin-top:18px}
+.m-payee strong{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.m-payee div > span{font-size:13px;color:var(--muted)}
+.m-amount{font-family:var(--serif);font-size:46px;line-height:1;text-align:center;margin-top:24px}
+.m-freq{text-align:center;color:var(--muted);font-size:14px;margin-top:8px}
+.m-rows{margin:22px 0 0;border-top:1px solid var(--hair)}
+.m-rows > div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.m-rows dt{color:var(--muted)}
+.m-rows dd{margin:0;font-weight:500;text-align:right}
+.m-approve{position:relative;overflow:hidden;margin-top:22px;height:48px;border-radius:var(--r-sm);background:var(--ink);color:var(--paper);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.m-approve::before{content:"";position:absolute;inset:0;background:var(--leaf);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
+.mandate.pressing .m-approve::before{transform:scaleX(1)}
+.m-approve .m-before{position:relative;transition:opacity .3s,transform .3s}
+.m-approve .m-after{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .35s .05s,transform .35s .05s}
+.m-after svg{width:16px;height:16px}
+.mandate.approved .m-before{opacity:0;transform:translateY(-8px)}
+.mandate.approved .m-after{opacity:1;transform:none}
+.m-status{margin-top:12px;text-align:center;font-size:13px;color:var(--muted);opacity:0;transition:opacity .5s .25s}
+.mandate.approved .m-status{opacity:1}
+
+.proof{display:grid;gap:16px}
+.job-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.job-state{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:var(--marigold-soft);color:var(--ink);font-weight:500;transition:background-color .4s}
+.job.closed .job-state{background:var(--leaf-soft)}
+.job h3{margin-top:14px}
+.job-meta{font-size:15px;color:var(--muted);margin-top:2px}
+.photo-row{display:flex;align-items:center;gap:14px;margin-top:20px;padding:10px;border-radius:var(--r-sm);background:var(--paper)}
+.thumb{width:72px;height:44px;border-radius:8px;flex:none}
+.photo-row strong{display:block;font-size:14px;font-weight:600}
+.photo-row small{display:block;font-size:13px;color:var(--muted)}
+.otp-label{margin-top:22px;font-size:15px;font-weight:500}
+.otp{display:flex;gap:10px;margin-top:10px}
+.otp input{width:56px;height:62px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface);text-align:center;font:500 26px var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);transition:border-color .2s,background-color .3s,box-shadow .2s}
+.otp input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(36,34,29,.1)}
+.otp input.tick{animation:tick .3s var(--ease)}
+@keyframes tick{from{transform:scale(.9)}to{transform:none}}
+.otp.err input{border-color:var(--error)}
+.otp.err{animation:shake .38s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.otp.ok input{border-color:var(--leaf);background:var(--leaf-soft)}
+.job-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.job.closed #close-job{background:var(--leaf);color:#fff;opacity:1;cursor:default}
+.status-msg{min-height:1.5em;margin-top:14px;font-size:14px;color:var(--muted)}
+.status-msg.err{color:var(--error)}
+.status-msg.ok{color:var(--leaf)}
+.owner{background:var(--oat);border-radius:var(--r-lg);padding:26px 28px}
+.owner h3{font-size:1.125rem}
+.log{list-style:none;margin:12px 0 0;padding:0}
+.log li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:10px 0;border-top:1px solid rgba(36,34,29,.1);font-size:14px}
+.log time{color:var(--muted);font-variant-numeric:tabular-nums}
+.log .pending span{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.log .pending span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--marigold);animation:pulse 1.6s ease-in-out infinite}
+.log .fresh{animation:pop .5s var(--ease) both}
+
+/* Pricing */
+.pricing{padding:144px 0 0}
+.pricing-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:end}
+.pricing-head p{color:var(--muted);max-width:31em}
+.ai-row{
+  margin-top:48px;display:flex;align-items:center;gap:16px;
+  padding:18px 22px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);
+}
+.switch{
+  position:relative;flex:none;width:46px;height:26px;border-radius:999px;border:0;cursor:pointer;
+  background:#CFC6B5;transition:background-color .25s;
+}
+.switch .knob{
+  position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--surface);
+  box-shadow:0 1px 2px rgba(36,34,29,.25);transition:transform .3s var(--ease);
+}
+.switch[aria-checked="true"]{background:var(--leaf)}
+.switch[aria-checked="true"] .knob{transform:translateX(20px)}
+.ai-title{font-size:16px;font-weight:600;cursor:pointer}
+.ai-desc{font-size:15px;color:var(--muted);margin-top:2px}
+.plans{
+  margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
+}
+.plan{background:var(--surface);padding:28px 24px 30px;display:flex;flex-direction:column}
+.plan-name{font-size:15px;font-weight:600}
+.plan-for{font-size:14px;color:var(--muted);min-height:1.5em}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:22px}
+.amt{font-family:var(--serif);font-size:44px;line-height:1;letter-spacing:-0.02em}
+.per{font-size:14px;color:var(--muted)}
+.addon{font-size:14px;color:var(--muted);margin-top:8px;min-height:1.5em}
+.plans.ai-on .plan[data-base] .addon{color:var(--leaf)}
+.plan .btn{margin-top:20px;width:100%}
+.plans:not(.ai-on) .ai-item{display:none}
+.plans.ai-on .ai-item{animation:pop .4s var(--ease) both}
+.incl{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.incl li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4}
+.incl svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--leaf)}
+.enterprise{
+  margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  padding:24px 28px;border:1px solid var(--line);border-radius:var(--r-lg);
+}
+.enterprise h3{font-size:1.3125rem}
+.enterprise p{font-size:15px;color:var(--muted);margin-top:2px}
+
+/* Closing */
+.closing{padding:144px 0 128px}
+.closing .wrap > div{border-top:1px solid var(--line);padding-top:96px;max-width:860px}
+.closing p{margin-top:22px;color:var(--muted);max-width:36em}
+
+/* Footer */
+.foot{border-top:1px solid var(--line);padding:36px 0 48px}
+.foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot p{font-size:14px;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:1100px){
+  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1020px){
+  .hero-grid,.feature-grid,.reports-head,.pricing-head{grid-template-columns:minmax(0,1fr);gap:40px}
+  .feature-grid.flip > .feature-copy{order:0}
+  .feature{padding-top:96px}
+  .stage{max-width:600px;width:100%}
+  .dash-grid{grid-template-columns:minmax(0,1fr)}
+  .chart-box{border-right:0;border-bottom:1px solid var(--hair)}
+  .drivers ul{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media (max-width:900px){
+  .nav-links{display:none}
+}
+@media (max-width:640px){
+  :root{--pw:268px;--ph:540px}
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .hero{padding:40px 0 72px}
+  .feed-stage{padding:24px 14px 18px}
+  .lead-inner{padding:0 14px}
+  .sources .wrap > div{grid-template-columns:minmax(0,1fr);gap:8px}
+  .panel{padding:22px}
+  .map-panel{padding:14px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:18px 20px}
+  .kpi:nth-child(3){border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--hair)}
+  .kpi dd{font-size:26px}
+  .dash-top,.chart-box,.heroes-box,.drivers{padding-left:20px;padding-right:20px}
+  .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who tech" "what due";row-gap:4px}
+  .row .due{text-align:right;font-size:14px;color:var(--muted)}
+  .board-head{flex-direction:column}
+  .otp input{width:52px;height:58px}
+  .plans{grid-template-columns:minmax(0,1fr)}
+  .closing .wrap > div{padding-top:64px}
+  .pricing,.closing{padding-top:104px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;transition-delay:0ms!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="photo" viewBox="0 0 220 130">
+    <rect width="220" height="130" fill="#DDD4C3"/>
+    <rect y="98" width="220" height="32" fill="#CEC3AE"/>
+    <rect x="76" y="16" width="66" height="90" rx="9" fill="#FAF7F0" stroke="#24221D" stroke-width="1.5"/>
+    <rect x="87" y="29" width="44" height="28" rx="4" fill="#DCEADF" stroke="#24221D" stroke-width="1.2"/>
+    <circle cx="109" cy="76" r="5.5" fill="none" stroke="#24221D" stroke-width="1.2"/>
+    <path d="M142 68h15v11" fill="none" stroke="#24221D" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M157 86c-2.4 3.4-3.6 5.4-3.6 6.8a3.6 3.6 0 0 0 7.2 0c0-1.4-1.2-3.4-3.6-6.8z" fill="#6E9BB8"/>
+    <circle cx="188" cy="30" r="14" fill="#2F6A54"/>
+    <path d="M181.5 30.5l4.5 4.5 8.5-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 26 26">
+    <circle cx="13" cy="13" r="11.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M13 6.5V13l4.5 2.75" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 16 16">
+    <path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="geo" viewBox="0 0 16 16">
+    <path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="8" cy="6.5" r="1.8" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="IndiaLeads home"><svg aria-hidden="true"><use href="#mark"/></svg>IndiaLeads</a>
+    <ul class="nav-links">
+      <li><a href="#followup">Leads</a></li>
+      <li><a href="#meetings">Meetings</a></li>
+      <li><a href="#reports">Reports</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a class="btn btn-ink btn-sm" href="#pricing">Start free</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">Every lead, from every source, assigned and followed up automatically.</h1>
+        <p class="lede">IndiaLeads pulls in leads from IndiaMART, WhatsApp, Meta and the other places your customers find you. Each one goes straight to the right salesperson, who gets reminded to call, meet and report back.</p>
+        <div class="actions">
+          <a class="btn btn-ink" href="#pricing">Start free</a>
+          <a class="btn btn-ghost" href="#pricing">See pricing</a>
+        </div>
+        <p class="fine">Free for life up to 25 leads a month.</p>
+      </div>
+
+      <div class="stage feed-stage">
+        <div class="feed">
+          <div class="feed-head"><strong>New leads</strong><span class="live"><i aria-hidden="true"></i>Live</span></div>
+          <ol class="feed-list" id="feed" aria-label="Example of new leads arriving and being assigned">
+            <li class="lead"><div class="lead-clip"><div class="lead-inner"><div class="lead-main"><div class="lead-top"><span class="src">IndiaMART</span><span>11:14 am</span></div><strong>Rahul Mehta, Whitefield</strong><p>Needs RO purifiers for 3 office floors</p></div><span class="assign-pill assigned p-anita">Anita</span></div></div></li>
+            <li class="lead"><div class="lead-clip"><div class="lead-inner"><div class="lead-main"><div class="lead-top"><span class="src">WhatsApp</span><span>11:11 am</span></div><strong>Sneha Kulkarni, HSR Layout</strong><p>Price for a 1.5 ton inverter AC?</p></div><span class="assign-pill assigned p-vikram">Vikram</span></div></div></li>
+            <li class="lead"><div class="lead-clip"><div class="lead-inner"><div class="lead-main"><div class="lead-top"><span class="src">Facebook ad</span><span>11:06 am</span></div><strong>Mohammed Irfan, Hebbal</strong><p>Rooftop solar for a 2BHK, around 3 kW</p></div><span class="assign-pill assigned p-sana">Sana</span></div></div></li>
+            <li class="lead"><div class="lead-clip"><div class="lead-inner"><div class="lead-main"><div class="lead-top"><span class="src">Website</span><span>11:03 am</span></div><strong>Kavya Reddy, Indiranagar</strong><p>Water softener for a 40-flat apartment</p></div><span class="assign-pill assigned p-anita">Anita</span></div></div></li>
+          </ol>
+          <div class="feed-foot"><span id="feed-count">6 leads today, all assigned</span><button class="link-btn" id="feed-replay" type="button">Replay</button></div>
+        </div>
+        <div class="toast" id="toast" aria-live="polite">
+          <span class="avatar" aria-hidden="true">IL</span>
+          <div><strong id="toast-title">WhatsApp to Anita</strong><p id="toast-text">New IndiaMART lead: Rahul Mehta, Whitefield. Call before 11:30 am.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section class="sources" aria-label="Lead sources">
+    <div class="wrap">
+      <div>
+        <p class="sources-lead">Leads arrive on their own from</p>
+        <p class="sources-list">IndiaMART, WhatsApp, Facebook and Instagram ads, JustDial, TradeIndia, website forms and your email inbox.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Assignment and follow-up -->
+  <section class="feature" id="followup" aria-labelledby="followup-title">
+    <div class="wrap feature-grid flip">
+      <div class="feature-copy">
+        <h2 id="followup-title">Assigned the moment it arrives, followed up every time</h2>
+        <p class="body">Set the rules once. Each new lead goes to a salesperson right away, and IndiaLeads reminds them on WhatsApp to call, to meet and to log how it went.</p>
+        <dl class="facts">
+          <div><dt>Assignment rules you control</dt><dd>Route leads by source, city or product, or rotate them evenly across the team.</dd></div>
+          <div><dt>Reminders before every call and meeting</dt><dd>Salespeople get a WhatsApp nudge with the customer's details and the time. Uncalled leads get a second nudge.</dd></div>
+          <div><dt>The outcome in one tap</dt><dd>After a meeting they pick closed, moved ahead or second meeting, and the pipeline updates itself.</dd></div>
+        </dl>
+      </div>
+
+      <div class="stage phone-stage reveal" id="followup-stage">
+        <div class="dial" aria-hidden="true"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="chat-head">
+              <span class="avatar" aria-hidden="true">IL</span>
+              <div><strong>IndiaLeads</strong><span>Messages to Anita</span></div>
+            </div>
+            <div class="chat" id="fchat" role="log" aria-label="Example WhatsApp reminders sent to a salesperson">
+              <div class="day" data-step>Today</div>
+              <div class="msg in" data-step><p><b>New IndiaMART lead</b><br>Rahul Mehta, Whitefield<br>Needs RO purifiers for 3 office floors.<br>Call before 11:30 am.</p><time>11:14 am</time></div>
+              <div class="msg in" data-step><p>Rahul Mehta hasn't been called yet. 5 minutes left to call.</p><time>11:25 am</time></div>
+              <div class="msg in" data-step><p>Meeting with Rahul Mehta at 4:00 pm, ITPL Road, Whitefield. Check in when you reach.</p><time>3:15 pm</time></div>
+              <div class="msg in" data-step><p>How did the meeting with Rahul Mehta go?</p><time>4:52 pm</time></div>
+              <div class="quick" id="quick" role="group" aria-label="Reply with the meeting outcome">
+                <button type="button" data-answer="closed">Closed</button>
+                <button type="button" data-answer="ahead">Moved ahead</button>
+                <button type="button" data-answer="second">Second meeting</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="chip-row">
+          <p class="status-chip" id="fchip" aria-live="polite"><span class="chip-dot" aria-hidden="true"></span><span id="fchip-text">Rahul Mehta: meeting done, outcome pending</span></p>
+          <button class="link-btn" id="freset" type="button" hidden>Try another answer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meetings map -->
+  <section class="feature" id="meetings" aria-labelledby="meetings-title">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <h2 id="meetings-title">Every meeting in your city, on one map</h2>
+        <p class="body">See where your team is meeting customers today, by salesperson and time. Each check-in is geo-tagged against the customer's address, so a logged meeting is one that happened there.</p>
+        <dl class="facts">
+          <div><dt>Filter by salesperson</dt><dd>See each person's day at a glance, from the first meeting to the last.</dd></div>
+          <div><dt>Geo-tagged check-ins</dt><dd>Location is recorded once, at check-in, and matched to the meeting address. Nobody is tracked through the day.</dd></div>
+        </dl>
+      </div>
+
+      <div class="panel map-panel reveal" id="map-panel">
+        <div class="chips" role="group" aria-label="Show meetings for">
+          <button class="chip" type="button" data-person="all" aria-pressed="true">Everyone</button>
+          <button class="chip" type="button" data-person="anita" aria-pressed="false"><i style="background:var(--s1)"></i>Anita</button>
+          <button class="chip" type="button" data-person="vikram" aria-pressed="false"><i style="background:var(--s3)"></i>Vikram</button>
+          <button class="chip" type="button" data-person="sana" aria-pressed="false"><i style="background:var(--s2)"></i>Sana</button>
+        </div>
+        <div class="map-wrap">
+          <div class="map-scroll" id="map-scroll">
+            <svg class="map" id="map" viewBox="0 0 640 440" role="group" aria-label="Illustrated map of today's meetings across Bengaluru">
+              <rect width="640" height="440" fill="#ECE6D8"/>
+              <g fill="#E3DCCB">
+                <rect x="40" y="70" width="90" height="60" rx="14"/>
+                <rect x="520" y="300" width="80" height="70" rx="14"/>
+                <rect x="150" y="360" width="100" height="50" rx="14"/>
+                <rect x="470" y="60" width="110" height="60" rx="14"/>
+              </g>
+              <g fill="#D3DFE3">
+                <path d="M258 96c10-9 34-8 40 4s-5 24-20 24-28-17-20-28z"/>
+                <path d="M350 186c9-7 25-5 29 4s-4 18-16 18-20-14-13-22z"/>
+                <path d="M424 290c15-11 48-9 57 4s-9 26-31 26-37-17-26-30z"/>
+                <path d="M196 262c8-6 22-5 26 3s-3 15-13 15-19-11-13-18z"/>
+              </g>
+              <g fill="none" stroke-linecap="round" stroke="#FBF8F2">
+                <ellipse cx="340" cy="236" rx="152" ry="120" stroke-width="7"/>
+                <g stroke-width="6">
+                  <path d="M332 222C326 170 302 128 298 0"/>
+                  <path d="M332 222C420 214 520 198 640 204"/>
+                  <path d="M332 222C380 290 430 360 472 440"/>
+                  <path d="M332 222C320 300 302 380 296 440"/>
+                  <path d="M332 222C270 270 190 330 96 440"/>
+                  <path d="M332 222C250 226 150 230 0 238"/>
+                  <path d="M332 222C270 180 180 110 70 0"/>
+                  <path d="M332 222C380 170 430 120 470 0"/>
+                </g>
+                <g stroke-width="2.5" opacity=".9">
+                  <path d="M120 150C200 160 260 150 300 130"/>
+                  <path d="M380 260C430 250 470 262 520 250"/>
+                  <path d="M250 300C290 320 340 330 390 320"/>
+                  <path d="M420 120C450 160 470 200 488 244"/>
+                  <path d="M180 200C200 240 230 270 250 300"/>
+                  <path d="M520 260C540 300 560 340 600 360"/>
+                  <path d="M360 60C380 90 400 110 430 130"/>
+                </g>
+              </g>
+              <g id="pins"></g>
+            </svg>
+          </div>
+        </div>
+        <div class="meet-card" id="meet-card" aria-live="polite"></div>
+        <div class="map-legend" aria-hidden="true"><span><i class="lg-dot"></i>Checked in</span><span><i class="lg-ring"></i>Upcoming</span><span>Illustrative map, not to scale</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reports -->
+  <section class="feature" id="reports" aria-labelledby="reports-title">
+    <div class="wrap">
+      <div class="reports-head">
+        <h2 id="reports-title">Know what's selling, and who's selling it</h2>
+        <p>The lead dashboard shows where leads come from and how fast your team responds. Reports add trends over time, your sales heroes and the drivers behind won deals.</p>
+      </div>
+
+      <div class="panel dash reveal" id="dash">
+        <div class="dash-top">
+          <div><h3>Sales dashboard</h3><p>Example data for a dealer with three salespeople</p></div>
+          <div class="seg" role="group" aria-label="Period">
+            <button type="button" data-period="month" aria-pressed="true">This month</button>
+            <button type="button" data-period="quarter" aria-pressed="false">This quarter</button>
+          </div>
+        </div>
+        <dl class="kpis">
+          <div class="kpi"><dt>Leads</dt><dd><span id="k-leads">418</span><small id="k-leads-sub">from 6 sources</small></dd></div>
+          <div class="kpi"><dt>Assigned within 5 minutes</dt><dd><span id="k-fast">97%</span><small>of all leads</small></dd></div>
+          <div class="kpi"><dt>Meetings</dt><dd><span id="k-meet">136</span><small id="k-meet-sub">92% checked in on site</small></dd></div>
+          <div class="kpi"><dt>Won</dt><dd><span id="k-won">47</span><small id="k-won-sub">₹38.6 lakh in orders</small></dd></div>
+        </dl>
+        <div class="dash-grid">
+          <div class="chart-box" id="chart-box">
+            <p class="box-title">Leads per week, by source</p>
+            <div class="legend" id="legend"></div>
+            <div class="chart" id="chart"></div>
+            <div class="tip" id="tip" role="tooltip"></div>
+            <table class="sr-only" id="chart-table"></table>
+          </div>
+          <div class="heroes-box">
+            <p class="box-title">Heroes</p>
+            <ol class="heroes" id="heroes"></ol>
+          </div>
+        </div>
+        <div class="drivers">
+          <p class="box-title">Leading sales drivers</p>
+          <ul>
+            <li>Leads called within 15 minutes were won 2.3 times as often as leads called later.<span>Response time</span></li>
+            <li>Site visits converted at 34%, against 19% for phone calls alone.<span>Meeting type</span></li>
+            <li>IndiaMART leads from Whitefield and HSR Layout closed fastest, in 6 days on average.<span>Source and area</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- After the sale -->
+  <section class="feature" id="service" aria-labelledby="service-title">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <h2 id="service-title">After the sale: service, AMC and proof of visit</h2>
+        <p class="body">For dealers who install what they sell. Every unit stays on a service schedule, AMC renewals collect themselves and every visit is proven.</p>
+        <div class="tabs" role="tablist" aria-label="Service features">
+          <button class="tab" role="tab" id="tab-clock" aria-controls="tp-clock" aria-selected="true" tabindex="0" type="button">
+            <strong>Service clock</strong>
+            <span class="tab-desc"><span><span>Every installed unit gets a due date from its install date. Each Monday, the week's visits go to technicians by area.</span></span></span>
+          </button>
+          <button class="tab" role="tab" id="tab-amc" aria-controls="tp-amc" aria-selected="false" tabindex="-1" type="button">
+            <strong>AMC on UPI AutoPay</strong>
+            <span class="tab-desc"><span><span>Customers approve a yearly UPI AutoPay mandate at installation, so renewals arrive without a sales call. They can cancel from their UPI app at any time.</span></span></span>
+          </button>
+          <button class="tab" role="tab" id="tab-proof" aria-controls="tp-proof" aria-selected="false" tabindex="-1" type="button">
+            <strong>Proof of visit</strong>
+            <span class="tab-desc"><span><span>Customers confirm the slot by replying 1 or 2, get a message when the technician is on the way, and share a 4-digit code once the work is done. Jobs close only with that code and a photo.</span></span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <!-- Service clock -->
+        <div class="tab-panel" role="tabpanel" id="tp-clock" aria-labelledby="tab-clock">
+          <div class="panel board">
+            <div class="board-head">
+              <div><h3>Due this week</h3><p>Mon 30 Nov to Sat 5 Dec, 7 units</p></div>
+              <button class="btn btn-ink btn-sm" id="assign" type="button">Assign by area</button>
+            </div>
+            <ol class="rows">
+              <li class="row"><div class="who"><strong>Arvind Rao</strong><small>HSR Layout</small></div><div class="what">Split AC, 1.5 ton<small>Every 6 months</small></div><div class="due">Mon 30 Nov</div><div class="tech"><span class="assign-pill" data-tech="Imran">Unassigned</span></div></li>
+              <li class="row"><div class="who"><strong>Fatima Sheikh</strong><small>Koramangala</small></div><div class="what">RO purifier<small>Every 6 months</small></div><div class="due">Tue 1 Dec</div><div class="tech"><span class="assign-pill" data-tech="Imran">Unassigned</span></div></li>
+              <li class="row"><div class="who"><strong>Deepak Gowda</strong><small>Jayanagar</small></div><div class="what">Inverter battery<small>Every 3 months</small></div><div class="due">Wed 2 Dec</div><div class="tech"><span class="assign-pill" data-tech="Suresh">Unassigned</span></div></li>
+              <li class="row"><div class="who"><strong>Priya Nair</strong><small>Indiranagar</small></div><div class="what">RO purifier<small>Every 6 months</small></div><div class="due">Thu 3 Dec</div><div class="tech"><span class="assign-pill" data-tech="Ramesh">Unassigned</span></div></li>
+              <li class="row"><div class="who"><strong>Meera Iyer</strong><small>Indiranagar</small></div><div class="what">Water softener<small>Every 6 months</small></div><div class="due">Thu 3 Dec</div><div class="tech"><span class="assign-pill" data-tech="Ramesh">Unassigned</span></div></li>
+              <li class="row"><div class="who"><strong>Karthik Shetty</strong><small>Whitefield</small></div><div class="what">Rooftop solar<small>Every 3 months</small></div><div class="due">Fri 4 Dec</div><div class="tech"><span class="assign-pill" data-tech="Ramesh">Unassigned</span></div></li>
+              <li class="row"><div class="who"><strong>Lakshmi Menon</strong><small>Jayanagar</small></div><div class="what">Split AC, 1 ton<small>Every 6 months</small></div><div class="due">Sat 5 Dec</div><div class="tech"><span class="assign-pill" data-tech="Suresh">Unassigned</span></div></li>
+            </ol>
+            <p class="board-foot" id="assign-note" aria-live="polite">This runs on its own every Monday at 8 am. Press the button to see it.</p>
+          </div>
+        </div>
+
+        <!-- AutoPay AMC -->
+        <div class="tab-panel" role="tabpanel" id="tp-amc" aria-labelledby="tab-amc" hidden>
+          <div class="stage mandate-stage">
+            <div class="mandate" id="mandate" role="img" aria-label="Example UPI AutoPay mandate: Aqua Care Solutions, 2,400 rupees every year for the RO purifier AMC, first debit 3 June 2027">
+              <p class="m-kicker">UPI AutoPay request</p>
+              <div class="m-payee"><span class="avatar" aria-hidden="true">AC</span><div><strong>Aqua Care Solutions</strong><span>aquacare.amc@upi</span></div></div>
+              <p class="m-amount">₹2,400</p>
+              <p class="m-freq">Every year, for the RO purifier AMC</p>
+              <dl class="m-rows">
+                <div><dt>First debit</dt><dd>3 Jun 2027</dd></div>
+                <div><dt>Valid until</dt><dd>3 Jun 2031</dd></div>
+                <div><dt>Unit</dt><dd>RO purifier, AQ-23817</dd></div>
+              </dl>
+              <div class="m-approve" aria-hidden="true">
+                <span class="m-before">Approve with UPI PIN</span>
+                <span class="m-after"><svg><use href="#check"/></svg>AutoPay active</span>
+              </div>
+              <p class="m-status">Approved at installation, 3 Jun 2026</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proof of visit -->
+        <div class="tab-panel" role="tabpanel" id="tp-proof" aria-labelledby="tab-proof" hidden>
+          <div class="proof">
+            <div class="panel job" id="job">
+              <div class="job-top"><span>Today, 11:38 am</span><span class="job-state" id="job-state">In progress</span></div>
+              <h3>Priya Nair</h3>
+              <p class="job-meta">Indiranagar. RO purifier, 6-month service.</p>
+              <div class="photo-row">
+                <svg class="thumb" viewBox="0 0 220 130" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg>
+                <div><strong>1 photo added</strong><small>New sediment filter fitted</small></div>
+              </div>
+              <p class="otp-label" id="otp-label">Customer's 4-digit code</p>
+              <div class="otp" id="otp" role="group" aria-labelledby="otp-label">
+                <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+              </div>
+              <div class="job-actions">
+                <button class="btn btn-ink" id="close-job" type="button" disabled>Close job</button>
+                <button class="link-btn" id="fill-code" type="button">Use Priya's code</button>
+              </div>
+              <p class="status-msg" id="otp-msg" role="status"></p>
+            </div>
+            <div class="owner">
+              <h3>What the owner sees</h3>
+              <ol class="log" id="log">
+                <li><time>10:41 am</time><span>Ramesh left for Priya Nair. Arrival time of 11:10 am sent to her on WhatsApp.</span></li>
+                <li class="pending" id="pending"><time>Now</time><span>Waiting for Priya's code</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="pricing-head">
+        <h2 id="pricing-title">Start free. Pay as your team grows.</h2>
+        <p>Prices are per month. Paid plans differ only by team size, and every one includes automatic assignment, follow-up reminders, the meetings map and reports. Add AI analytics to any paid plan.</p>
+      </div>
+
+      <div class="ai-row">
+        <button class="switch" id="ai-switch" type="button" role="switch" aria-checked="false" aria-labelledby="ai-title" aria-describedby="ai-desc"><span class="knob"></span></button>
+        <div>
+          <p class="ai-title" id="ai-title">Show prices with AI analytics</p>
+          <!-- Placeholder: replace with one line on what AI analytics does once the feature is defined -->
+          <p class="ai-desc" id="ai-desc">Scores every lead hot, warm or cold, and tells you which leads are going cold and who dropped them.</p>
+        </div>
+      </div>
+
+      <div class="plans" id="plans">
+        <article class="plan">
+          <p class="plan-name">Free</p>
+          <p class="plan-for">To get started</p>
+          <p class="price"><span class="amt">₹0</span><span class="per">free for life</span></p>
+          <p class="addon">AI not available on Free</p>
+          <a class="btn btn-ink" href="#">Start free</a>
+          <ul class="incl">
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Basic CRM</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Automatic lead ingestion</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Up to 25 leads a month</li>
+          </ul>
+        </article>
+        <article class="plan" data-base="899" data-ai="399">
+          <p class="plan-name">Up to 3 users</p>
+          <p class="plan-for">For a small sales team</p>
+          <p class="price"><span class="amt">₹899</span><span class="per">/month</span></p>
+          <p class="addon">Add AI for ₹399/month</p>
+          <a class="btn btn-ghost" href="#">Choose plan</a>
+          <ul class="incl">
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Up to 3 users</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Lead ingestion from 3 sources</li>
+            <li class="ai-item"><svg aria-hidden="true"><use href="#check"/></svg>AI analytics</li>
+          </ul>
+        </article>
+        <article class="plan" data-base="1499" data-ai="599">
+          <p class="plan-name">Up to 8 users</p>
+          <p class="plan-for">For a growing team</p>
+          <p class="price"><span class="amt">₹1,499</span><span class="per">/month</span></p>
+          <p class="addon">Add AI for ₹599/month</p>
+          <a class="btn btn-ghost" href="#">Choose plan</a>
+          <ul class="incl">
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Up to 8 users</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Everything in the 3-user plan</li>
+            <li class="ai-item"><svg aria-hidden="true"><use href="#check"/></svg>AI analytics</li>
+          </ul>
+        </article>
+        <article class="plan" data-base="2599" data-ai="999">
+          <p class="plan-name">Up to 12 users</p>
+          <p class="plan-for">For a full sales floor</p>
+          <p class="price"><span class="amt">₹2,599</span><span class="per">/month</span></p>
+          <p class="addon">Add AI for ₹999/month</p>
+          <a class="btn btn-ghost" href="#">Choose plan</a>
+          <ul class="incl">
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Up to 12 users</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Everything in the 8-user plan</li>
+            <li class="ai-item"><svg aria-hidden="true"><use href="#check"/></svg>AI analytics</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="enterprise">
+        <div><h3>Enterprise</h3><p>For larger teams or a custom setup.</p></div>
+        <a class="btn btn-ghost" href="#">Contact sales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div>
+        <h2 id="start-title">Start with the leads you already get</h2>
+        <p>Connect IndiaMART or WhatsApp on the free plan and watch each lead arrive, get assigned and get followed up. Add your team and more sources when you're ready.</p>
+        <div class="actions">
+          <!-- Replace these links with your sign-up page and booking link -->
+          <a class="btn btn-ink" href="#">Start free</a>
+          <a class="btn btn-ghost" href="#">Book a demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>IndiaLeads</a>
+    <p>Lead CRM and service desk for Indian dealers. © 2026</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* Nav border */
+  var nav = document.querySelector('.nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Hero: leads arriving and being assigned ---------- */
+  var LEADS = [
+    { src: 'JustDial', time: '10:52 am', name: 'Deepa S, Rajajinagar', need: 'UPS backup for a small clinic', p: 'sana' },
+    { src: 'Instagram ad', time: '10:58 am', name: 'Arjun Nair, Koramangala', need: 'Service for an existing purifier', p: 'vikram' },
+    { src: 'Website', time: '11:03 am', name: 'Kavya Reddy, Indiranagar', need: 'Water softener for a 40-flat apartment', p: 'anita' },
+    { src: 'Facebook ad', time: '11:06 am', name: 'Mohammed Irfan, Hebbal', need: 'Rooftop solar for a 2BHK, around 3 kW', p: 'sana' },
+    { src: 'WhatsApp', time: '11:11 am', name: 'Sneha Kulkarni, HSR Layout', need: 'Price for a 1.5 ton inverter AC?', p: 'vikram' },
+    { src: 'IndiaMART', time: '11:14 am', name: 'Rahul Mehta, Whitefield', need: 'Needs RO purifiers for 3 office floors', p: 'anita' }
+  ];
+  var CALL_BY = ['11:07 am', '11:13 am', '11:18 am', '11:21 am', '11:26 am', '11:30 am'];
+  var PEOPLE = {
+    anita: { name: 'Anita', color: '#2A7D4F', ink: '#fff' },
+    vikram: { name: 'Vikram', color: '#3270B8', ink: '#fff' },
+    sana: { name: 'Sana', color: '#D98E1C', ink: '#24221D' }
+  };
+  var feed = $('feed'), toast = $('toast'), toastTitle = $('toast-title'), toastText = $('toast-text'), feedCount = $('feed-count');
+  var feedTimers = [];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function leadRow(l, assigned) {
+    var li = document.createElement('li');
+    li.className = 'lead';
+    li.innerHTML = '<div class="lead-clip"><div class="lead-inner"><div class="lead-main"><div class="lead-top"><span class="src">' + esc(l.src) + '</span><span>' + esc(l.time) + '</span></div><strong>' + esc(l.name) + '</strong><p>' + esc(l.need) + '</p></div>' +
+      (assigned ? '<span class="assign-pill assigned p-' + l.p + '">' + PEOPLE[l.p].name + '</span>' : '<span class="assign-pill">Assigning</span>') + '</div></div>';
+    return li;
+  }
+  function setToast(i) {
+    var l = LEADS[i];
+    toastTitle.textContent = 'WhatsApp to ' + PEOPLE[l.p].name;
+    toastText.textContent = 'New ' + l.src.replace(' ad', '') + ' lead: ' + l.name + '. Call before ' + CALL_BY[i] + '.';
+    toast.classList.remove('bump'); void toast.offsetWidth; toast.classList.add('bump');
+  }
+  function playFeed() {
+    feedTimers.forEach(clearTimeout); feedTimers = [];
+    feed.innerHTML = '';
+    var start = 3;
+    if (reduce) {
+      for (var r = LEADS.length - 1; r >= LEADS.length - 4; r--) feed.appendChild(leadRow(LEADS[r], true));
+      setToast(LEADS.length - 1);
+      feedCount.textContent = LEADS.length + ' leads today, all assigned';
+      return;
+    }
+    for (var k = start - 1; k >= 0; k--) feed.appendChild(leadRow(LEADS[k], true));
+    feedCount.textContent = start + ' leads today, all assigned';
+    toastTitle.textContent = 'WhatsApp to ' + PEOPLE[LEADS[start - 1].p].name;
+    toastText.textContent = 'New ' + LEADS[start - 1].src.replace(' ad', '') + ' lead: ' + LEADS[start - 1].name + '. Call before ' + CALL_BY[start - 1] + '.';
+    var t = 1100;
+    for (var i = start; i < LEADS.length; i++) {
+      (function (i) {
+        feedTimers.push(setTimeout(function () {
+          var li = leadRow(LEADS[i], false);
+          li.classList.add('enter', 'fresh');
+          feed.insertBefore(li, feed.firstChild);
+          void li.offsetWidth;
+          li.classList.remove('enter');
+          feedCount.textContent = (i + 1) + ' leads today, 1 being assigned';
+          feedTimers.push(setTimeout(function () { while (feed.children.length > 4) feed.removeChild(feed.lastChild); }, 650));
+        }, t));
+        feedTimers.push(setTimeout(function () {
+          var pill = feed.firstChild.querySelector('.assign-pill');
+          pill.textContent = PEOPLE[LEADS[i].p].name;
+          pill.className = 'assign-pill assigned p-' + LEADS[i].p;
+          feedCount.textContent = (i + 1) + ' leads today, all assigned';
+          setToast(i);
+        }, t + 1000));
+      })(i);
+      t += 2600;
+    }
+  }
+  $('feed-replay').addEventListener('click', playFeed);
+  playFeed();
+
+  /* ---------- Chat helpers ---------- */
+  function chatKit(chat) {
+    var typing = null;
+    return {
+      scroll: function () { chat.scrollTo({ top: chat.scrollHeight, behavior: reduce ? 'auto' : 'smooth' }); },
+      remove: function () { if (typing) { typing.remove(); typing = null; } },
+      typing: function () {
+        this.remove();
+        typing = document.createElement('div');
+        typing.className = 'msg in typing';
+        typing.setAttribute('aria-hidden', 'true');
+        typing.innerHTML = '<span></span><span></span><span></span>';
+        chat.appendChild(typing);
+        this.scroll();
+      }
+    };
+  }
+
+  /* ---------- Follow-up: salesperson WhatsApp ---------- */
+  var fchat = $('fchat'), fkit = chatKit(fchat);
+  var fsteps = all('[data-step]', fchat);
+  var quick = $('quick'), quickBtns = all('button', quick);
+  var fchip = $('fchip'), fchipText = $('fchip-text'), freset = $('freset');
+  var FCHIP_DEFAULT = fchipText.textContent;
+  var ANSWERS = {
+    closed: { reply: "Marked as won. Rahul Mehta's installation is now on the service clock, with the first service due in 6 months.", chip: 'Rahul Mehta: won, service clock started' },
+    ahead: { reply: 'Moved to Quotation. Reminder set to follow up on Thursday at 11:00 am.', chip: 'Rahul Mehta: moved to Quotation' },
+    second: { reply: 'Second meeting noted. Send the date and time and a reminder will be set.', chip: 'Rahul Mehta: second meeting to be booked' }
+  };
+  var fplayed = false, dynamic = [];
+  quick.hidden = true;
+  function playFollow() {
+    if (fplayed) return;
+    fplayed = true;
+    if (reduce) {
+      fsteps.forEach(function (s) { s.classList.add('shown'); });
+      quick.hidden = false;
+      fchat.scrollTop = fchat.scrollHeight;
+      return;
+    }
+    var t = 500;
+    fsteps.forEach(function (s) {
+      var incoming = s.classList.contains('in');
+      if (incoming) { setTimeout(function () { fkit.typing(); }, t); t += 650; }
+      setTimeout(function () { fkit.remove(); s.classList.add('shown'); fkit.scroll(); }, t);
+      t += s.classList.contains('day') ? 450 : 1000;
+    });
+    setTimeout(function () { quick.hidden = false; quick.classList.add('shown'); fkit.scroll(); }, t);
+  }
+  function bubble(cls, html) {
+    var d = document.createElement('div');
+    d.className = 'msg ' + cls + ' shown';
+    d.innerHTML = html;
+    fchat.appendChild(d);
+    dynamic.push(d);
+    fkit.scroll();
+  }
+  quickBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = ANSWERS[b.dataset.answer];
+      quickBtns.forEach(function (x) { x.disabled = true; });
+      bubble('out', '<p>' + esc(b.textContent) + '</p><time>4:53 pm</time>');
+      var after = function () {
+        fkit.remove();
+        bubble('in', '<p>' + esc(a.reply) + '</p><time>4:53 pm</time>');
+        fchipText.textContent = a.chip;
+        fchip.classList.add('done');
+        freset.hidden = false;
+      };
+      if (reduce) { after(); return; }
+      setTimeout(function () { fkit.typing(); }, 350);
+      setTimeout(after, 1150);
+    });
+  });
+  freset.addEventListener('click', function () {
+    dynamic.forEach(function (d) { d.remove(); }); dynamic = [];
+    fkit.remove();
+    quickBtns.forEach(function (x) { x.disabled = false; });
+    fchipText.textContent = FCHIP_DEFAULT;
+    fchip.classList.remove('done');
+    freset.hidden = true;
+    quickBtns[0].focus();
+    fkit.scroll();
+  });
+
+  /* ---------- Meetings map ---------- */
+  var MEETINGS = [
+    { p: 'sana', who: 'Farhan Ali', area: 'Hebbal', x: 302, y: 116, time: '10:30 am', checkin: '10:38 am', dist: 35 },
+    { p: 'anita', who: 'Neha Joshi', area: 'Indiranagar', x: 398, y: 206, time: '11:30 am', checkin: '11:34 am', dist: 25 },
+    { p: 'vikram', who: 'Karan Bhat', area: 'HSR Layout', x: 404, y: 338, time: '12:00 pm', checkin: '12:03 pm', dist: 30 },
+    { p: 'sana', who: 'Lata Prakash', area: 'Rajajinagar', x: 214, y: 190, time: '1:00 pm', checkin: '1:04 pm', dist: 20 },
+    { p: 'anita', who: 'Priyanka Das', area: 'Marathahalli', x: 490, y: 246, time: '2:00 pm', checkin: '2:06 pm', dist: 60 },
+    { p: 'vikram', who: 'Siddharth Menon', area: 'Koramangala', x: 356, y: 290, time: '3:00 pm', checkin: '3:09 pm', dist: 55 },
+    { p: 'anita', who: 'Rahul Mehta', area: 'Whitefield', x: 574, y: 196, time: '4:00 pm', checkin: '4:07 pm', dist: 40 },
+    { p: 'sana', who: 'Nikhil Rao', area: 'Yelahanka', x: 296, y: 44, time: '5:00 pm', checkin: null },
+    { p: 'vikram', who: 'Rohit Jain', area: 'Electronic City', x: 452, y: 400, time: '5:30 pm', checkin: null }
+  ];
+  var pinsG = $('pins'), card = $('meet-card'), mapPanel = $('map-panel');
+  var NS = 'http://www.w3.org/2000/svg';
+  var selected = 6, filter = 'all';
+  MEETINGS.forEach(function (m, i) {
+    var person = PEOPLE[m.p];
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'pin');
+    g.setAttribute('transform', 'translate(' + m.x + ' ' + m.y + ')');
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', m.time + ', ' + m.who + ', ' + m.area + ', with ' + person.name + (m.checkin ? ', checked in' : ', upcoming'));
+    var filled = !!m.checkin;
+    g.innerHTML =
+      '<g class="pin-in" style="transition-delay:' + (i * 70) + 'ms">' +
+        '<circle class="halo" r="21" fill="' + person.color + '" fill-opacity=".2"/>' +
+        '<circle r="18" fill="transparent"/>' +
+        '<circle r="13" fill="' + (filled ? person.color : '#FFFCF6') + '" stroke="' + (filled ? '#FFFCF6' : person.color) + '" stroke-width="' + (filled ? 2 : 2.5) + '"/>' +
+        '<text text-anchor="middle" dy="4" fill="' + (filled ? person.ink : '#24221D') + '">' + person.name.charAt(0) + '</text>' +
+        (m.x > 540 ? '<text class="map-label" x="-19" dy="4" text-anchor="end">' : '<text class="map-label" x="19" dy="4">') + m.area + '</text>' +
+      '</g>';
+    g.addEventListener('click', function () { select(i); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); } });
+    pinsG.appendChild(g);
+  });
+  var pinEls = all('.pin', pinsG);
+  function renderCard() {
+    var m = MEETINGS[selected], person = PEOPLE[m.p];
+    card.innerHTML =
+      '<p class="mc-time"><i style="background:' + person.color + '"></i>' + m.time + ' with ' + person.name + '</p>' +
+      '<strong>' + esc(m.who) + ', ' + esc(m.area) + '</strong>' +
+      '<p class="mc-check"><svg aria-hidden="true"><use href="#geo"/></svg>' +
+      (m.checkin ? 'Checked in at ' + m.checkin + ', ' + m.dist + ' m from the address' : 'Upcoming. The check-in will be geo-tagged at the address.') + '</p>';
+    card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+  }
+  function paintPins() {
+    pinEls.forEach(function (g, i) {
+      var m = MEETINGS[i];
+      g.classList.toggle('dim', filter !== 'all' && m.p !== filter);
+      g.classList.toggle('sel', i === selected);
+    });
+  }
+  function select(i) { selected = i; paintPins(); renderCard(); }
+  all('.chip', mapPanel).forEach(function (c) {
+    c.addEventListener('click', function () {
+      filter = c.dataset.person;
+      all('.chip', mapPanel).forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      if (filter !== 'all' && MEETINGS[selected].p !== filter) {
+        for (var i = MEETINGS.length - 1; i >= 0; i--) { if (MEETINGS[i].p === filter && MEETINGS[i].checkin) { selected = i; break; } }
+        renderCard();
+      }
+      paintPins();
+    });
+  });
+  paintPins();
+  renderCard();
+  var ms = $('map-scroll');
+  function centerMap() { ms.scrollLeft = (ms.scrollWidth - ms.clientWidth) / 2; }
+  centerMap();
+
+  /* ---------- Dashboard ---------- */
+  var SERIES = [
+    { key: 'im', name: 'IndiaMART', color: '#2A7D4F' },
+    { key: 'wa', name: 'WhatsApp', color: '#D98E1C' },
+    { key: 'meta', name: 'Meta ads', color: '#3270B8' },
+    { key: 'oth', name: 'Other sources', color: '#B04A78' }
+  ];
+  var DATA = {
+    month: {
+      weeks: ['2 Nov', '9 Nov', '16 Nov', '23 Nov'],
+      im: [48, 52, 45, 58], wa: [22, 25, 28, 31], meta: [14, 18, 21, 19], oth: [9, 7, 11, 10],
+      kpi: { leads: 418, leadsSub: 'from 6 sources', fast: 97, meet: 136, meetSub: '92% checked in on site', won: 47, wonSub: '₹38.6 lakh in orders' },
+      heroes: [{ n: 'Anita Sharma', won: 18, val: '₹14.2 lakh' }, { n: 'Sana Khan', won: 16, val: '₹13.1 lakh' }, { n: 'Vikram Rao', won: 13, val: '₹11.3 lakh' }]
+    },
+    quarter: {
+      weeks: ['31 Aug', '7 Sep', '14 Sep', '21 Sep', '28 Sep', '5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov'],
+      im: [38, 41, 40, 44, 43, 46, 42, 47, 50, 48, 52, 45, 58],
+      wa: [12, 14, 13, 15, 17, 16, 19, 20, 21, 22, 25, 28, 31],
+      meta: [6, 8, 7, 9, 10, 12, 11, 13, 15, 14, 18, 21, 19],
+      oth: [7, 6, 8, 7, 9, 8, 10, 9, 8, 9, 7, 11, 10],
+      kpi: { leads: 1119, leadsSub: 'from 7 sources', fast: 95, meet: 352, meetSub: '90% checked in on site', won: 118, wonSub: '₹96.2 lakh in orders' },
+      heroes: [{ n: 'Sana Khan', won: 43, val: '₹35.4 lakh' }, { n: 'Anita Sharma', won: 41, val: '₹33.9 lakh' }, { n: 'Vikram Rao', won: 34, val: '₹26.9 lakh' }]
+    }
+  };
+  var period = 'month';
+  var chart = $('chart'), chartBox = $('chart-box'), tip = $('tip'), heroesEl = $('heroes');
+  $('legend').innerHTML = SERIES.map(function (s) { return '<span><i style="background:' + s.color + '"></i>' + s.name + '</span>'; }).join('');
+
+  function niceStep(x) {
+    var p = Math.pow(10, Math.floor(Math.log10(x))), r = x / p;
+    return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 2.5 ? 2.5 : r <= 5 ? 5 : 10) * p;
+  }
+  function roundTop(x, y, w, h, r) {
+    r = Math.min(r, h, w / 2);
+    return 'M' + x + ' ' + (y + h) + 'V' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r) + 'V' + (y + h) + 'Z';
+  }
+  var geom = null;
+  function drawChart(animate) {
+    var d = DATA[period];
+    var W = chart.clientWidth, H = 220, m = { l: 34, r: 4, t: 8, b: 26 };
+    var n = d.weeks.length;
+    var totals = d.weeks.map(function (_, i) { return SERIES.reduce(function (s, x) { return s + d[x.key][i]; }, 0); });
+    var max = Math.max.apply(null, totals);
+    var step = niceStep(max / 3), top = Math.ceil(max / step) * step;
+    var iw = W - m.l - m.r, ih = H - m.t - m.b, band = iw / n, bw = Math.min(24, band * 0.56);
+    var y = function (v) { return m.t + ih - (v / top) * ih; };
+    var s = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">';
+    for (var v = 0; v <= top; v += step) {
+      s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v === 0 ? '#CFC6B5' : '#ECE6D9') + '" stroke-width="1"/>';
+      s += '<text class="tick" x="' + (m.l - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+    }
+    var every = Math.max(1, Math.ceil(52 / band));
+    d.weeks.forEach(function (w, i) {
+      var cx = m.l + band * i + band / 2, x = cx - bw / 2, acc = 0;
+      s += '<g class="col" style="--d:' + (i * 35) + 'ms">';
+      var last = -1;
+      SERIES.forEach(function (ser, si) { if (d[ser.key][i] > 0) last = si; });
+      SERIES.forEach(function (ser, si) {
+        var val = d[ser.key][i];
+        if (!val) return;
+        var gap = acc === 0 ? 0 : 2;
+        var y0 = y(acc) - gap, y1 = y(acc + val);
+        acc += val;
+        var h = Math.max(0, y0 - y1);
+        if (si === last) s += '<path d="' + roundTop(x, y1, bw, h, 4) + '" fill="' + ser.color + '"/>';
+        else s += '<rect x="' + x + '" y="' + y1 + '" width="' + bw + '" height="' + h + '" fill="' + ser.color + '"/>';
+      });
+      s += '</g>';
+      if (i % every === 0 || i === n - 1 && n <= 5) s += '<text class="tick" x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle">' + w + '</text>';
+    });
+    d.weeks.forEach(function (w, i) {
+      s += '<rect class="hit" data-i="' + i + '" x="' + (m.l + band * i) + '" y="' + m.t + '" width="' + band + '" height="' + ih + '" tabindex="0" aria-label="Week of ' + w + ': ' + totals[i] + ' leads"/>';
+    });
+    s += '</svg>';
+    chart.innerHTML = s;
+    chart.classList.remove('grow');
+    if (animate && !reduce) { void chart.offsetWidth; chart.classList.add('grow'); }
+    geom = { m: m, band: band, totals: totals, y: y };
+    all('.hit', chart).forEach(function (r) {
+      var i = +r.getAttribute('data-i');
+      r.addEventListener('mouseenter', function () { showTip(i); });
+      r.addEventListener('focus', function () { showTip(i); });
+      r.addEventListener('mouseleave', hideTip);
+      r.addEventListener('blur', hideTip);
+    });
+    $('chart-table').innerHTML = '<caption>Leads per week by source</caption><tr><th>Week of</th>' + SERIES.map(function (x) { return '<th>' + x.name + '</th>'; }).join('') + '<th>Total</th></tr>' +
+      d.weeks.map(function (w, i) { return '<tr><td>' + w + '</td>' + SERIES.map(function (x) { return '<td>' + d[x.key][i] + '</td>'; }).join('') + '<td>' + totals[i] + '</td></tr>'; }).join('');
+  }
+  function showTip(i) {
+    var d = DATA[period];
+    tip.innerHTML = '<strong>Week of ' + d.weeks[i] + '</strong>' +
+      SERIES.slice().reverse().map(function (x) { return '<div><i style="background:' + x.color + '"></i>' + x.name + '<b>' + d[x.key][i] + '</b></div>'; }).join('') +
+      '<div class="tot">Total<b>' + geom.totals[i] + '</b></div>';
+    var chartLeft = chart.offsetLeft, chartTop = chart.offsetTop;
+    var cx = chartLeft + geom.m.l + geom.band * i + geom.band / 2;
+    var tw = tip.offsetWidth || 180;
+    var left = cx + 18;
+    if (left + tw > chartBox.clientWidth - 8) left = cx - tw - 18;
+    tip.style.left = Math.max(8, left) + 'px';
+    tip.style.top = (chartTop + Math.max(0, geom.y(geom.totals[i]) - 20)) + 'px';
+    tip.classList.add('on');
+  }
+  function hideTip() { tip.classList.remove('on'); }
+
+  function fmtInt(n) { return Math.round(n).toLocaleString('en-IN'); }
+  function tween(el, to, fmt) {
+    var from = typeof el._cur === 'number' ? el._cur : to;
+    cancelAnimationFrame(el._raf);
+    if (reduce || from === to) { el._cur = to; el.textContent = fmt(to); return; }
+    var t0 = performance.now(), dur = 500;
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el._cur = from + (to - from) * e;
+      el.textContent = fmt(el._cur);
+      if (k < 1) el._raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  function renderKpis() {
+    var k = DATA[period].kpi;
+    tween($('k-leads'), k.leads, fmtInt);
+    tween($('k-fast'), k.fast, function (v) { return Math.round(v) + '%'; });
+    tween($('k-meet'), k.meet, fmtInt);
+    tween($('k-won'), k.won, fmtInt);
+    $('k-leads-sub').textContent = k.leadsSub;
+    $('k-meet-sub').textContent = k.meetSub;
+    $('k-won-sub').textContent = k.wonSub;
+  }
+  function renderHeroes(animate) {
+    var h = DATA[period].heroes, max = h[0].won;
+    heroesEl.innerHTML = h.map(function (x, i) {
+      return '<li><span class="rank">' + (i + 1) + '</span><span class="nm">' + x.n + '</span><span class="val">' + x.won + ' won, ' + x.val + '</span><span class="bar"><span style="width:' + (x.won / max * 100) + '%"></span></span></li>';
+    }).join('');
+    heroesEl.classList.remove('swap');
+    if (animate && !reduce) { void heroesEl.offsetWidth; heroesEl.classList.add('swap'); }
+  }
+  all('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.period === period) return;
+      period = b.dataset.period;
+      all('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      hideTip(); drawChart(true); renderKpis(); renderHeroes(true);
+    });
+  });
+  renderKpis(); renderHeroes(false); drawChart(false);
+  if ('ResizeObserver' in window) {
+    var lastW = chart.clientWidth;
+    new ResizeObserver(function () { if (chart.clientWidth !== lastW) { lastW = chart.clientWidth; drawChart(false); } }).observe(chart);
+  }
+
+  /* ---------- Pricing: AI add-on switch ---------- */
+  var aiSwitch = $('ai-switch'), plansEl = $('plans'), paidPlans = all('.plan[data-base]', plansEl);
+  function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+  paidPlans.forEach(function (p) { p.querySelector('.amt')._cur = +p.dataset.base; });
+  function setAI(on) {
+    aiSwitch.setAttribute('aria-checked', on ? 'true' : 'false');
+    plansEl.classList.toggle('ai-on', on);
+    paidPlans.forEach(function (p) {
+      var base = +p.dataset.base, ai = +p.dataset.ai;
+      tween(p.querySelector('.amt'), on ? base + ai : base, inr);
+      p.querySelector('.addon').textContent = on ? inr(base) + ' plan + ' + inr(ai) + ' for AI' : 'Add AI for ' + inr(ai) + '/month';
+    });
+  }
+  aiSwitch.addEventListener('click', function () { setAI(aiSwitch.getAttribute('aria-checked') !== 'true'); });
+  $('ai-title').addEventListener('click', function () { aiSwitch.click(); });
+
+  /* ---------- Service tabs ---------- */
+  var tabs = all('[role="tab"]');
+  function selectTab(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      $(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+    if (t.id === 'tab-amc') approve();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var j;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      else return;
+      e.preventDefault();
+      selectTab(tabs[j], true);
+    });
+  });
+
+  var mandate = $('mandate');
+  function approve() {
+    if (mandate.classList.contains('pressing')) return;
+    if (reduce) { mandate.classList.add('pressing', 'approved'); return; }
+    setTimeout(function () { mandate.classList.add('pressing'); }, 600);
+    setTimeout(function () { mandate.classList.add('approved'); }, 1650);
+  }
+
+  /* Weekly technician assignment */
+  var assignBtn = $('assign'), pills = all('.board .assign-pill'), note = $('assign-note'), noteDefault = note.textContent;
+  assignBtn.addEventListener('click', function () {
+    if (assignBtn.dataset.state === 'done') {
+      pills.forEach(function (p) { p.textContent = 'Unassigned'; p.className = 'assign-pill'; });
+      assignBtn.textContent = 'Assign by area';
+      assignBtn.dataset.state = '';
+      note.textContent = noteDefault;
+      return;
+    }
+    assignBtn.disabled = true;
+    var gap = reduce ? 0 : 140;
+    pills.forEach(function (p, i) {
+      setTimeout(function () { p.textContent = p.dataset.tech; p.className = 'assign-pill assigned t-' + p.dataset.tech.toLowerCase(); }, i * gap);
+    });
+    setTimeout(function () {
+      var counts = {};
+      pills.forEach(function (p) { counts[p.dataset.tech] = (counts[p.dataset.tech] || 0) + 1; });
+      note.textContent = 'Sent on WhatsApp: ' + Object.keys(counts).map(function (n) { return n + ' ' + counts[n] + (counts[n] === 1 ? ' visit' : ' visits'); }).join(', ') + '.';
+      assignBtn.disabled = false;
+      assignBtn.textContent = 'Clear';
+      assignBtn.dataset.state = 'done';
+    }, pills.length * gap + 150);
+  });
+
+  /* OTP job closure */
+  var CODE = '4821';
+  var inputs = all('#otp input'), otp = $('otp'), closeBtn = $('close-job'), fillBtn = $('fill-code');
+  var msg = $('otp-msg'), job = $('job'), jobState = $('job-state'), log = $('log'), pending = $('pending');
+  var closed = false;
+  function code() { return inputs.map(function (i) { return i.value; }).join(''); }
+  function refresh() {
+    closeBtn.disabled = closed || code().length < 4;
+    otp.classList.remove('err');
+    if (!closed) { msg.className = 'status-msg'; msg.textContent = ''; }
+  }
+  inputs.forEach(function (inp, i) {
+    inp.addEventListener('input', function () {
+      inp.value = inp.value.replace(/\D/g, '').slice(-1);
+      if (inp.value && i < inputs.length - 1) inputs[i + 1].focus();
+      refresh();
+    });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Backspace' && !inp.value && i > 0) { e.preventDefault(); inputs[i - 1].value = ''; inputs[i - 1].focus(); refresh(); }
+      else if (e.key === 'ArrowLeft' && i > 0) inputs[i - 1].focus();
+      else if (e.key === 'ArrowRight' && i < inputs.length - 1) inputs[i + 1].focus();
+      else if (e.key === 'Enter') closeJob();
+    });
+    inp.addEventListener('paste', function (e) {
+      var d = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, '').slice(0, 4);
+      if (!d) return;
+      e.preventDefault();
+      inputs.forEach(function (x, j) { x.value = d[j] || ''; });
+      inputs[Math.min(d.length, inputs.length) - 1].focus();
+      refresh();
+    });
+    inp.addEventListener('focus', function () { inp.select(); });
+  });
+  function addLog(time, text, delay) {
+    setTimeout(function () {
+      if (!closed) return;
+      var li = document.createElement('li');
+      li.className = 'fresh';
+      li.innerHTML = '<time>' + time + '</time><span>' + text + '</span>';
+      log.appendChild(li);
+    }, delay);
+  }
+  function closeJob() {
+    if (closed || code().length < 4) return;
+    if (code() !== CODE) {
+      otp.classList.remove('err'); void otp.offsetWidth; otp.classList.add('err');
+      msg.className = 'status-msg err';
+      msg.textContent = "That code doesn't match. Ask Priya to read it from her WhatsApp message.";
+      return;
+    }
+    closed = true;
+    otp.classList.add('ok');
+    inputs.forEach(function (i) { i.disabled = true; });
+    closeBtn.disabled = true;
+    closeBtn.textContent = 'Job closed';
+    job.classList.add('closed');
+    jobState.textContent = 'Closed';
+    msg.className = 'status-msg ok';
+    msg.textContent = 'Job closed. Priya gets a completion message with the photo.';
+    fillBtn.textContent = 'Reset demo';
+    pending.hidden = true;
+    addLog('11:42 am', "Ramesh closed the job with Priya's code and 1 photo.", 0);
+    addLog('11:42 am', 'Next service for this unit set to 3 Jun.', reduce ? 0 : 380);
+  }
+  function resetJob() {
+    closed = false;
+    inputs.forEach(function (i) { i.value = ''; i.disabled = false; });
+    otp.classList.remove('ok', 'err');
+    closeBtn.textContent = 'Close job';
+    job.classList.remove('closed');
+    jobState.textContent = 'In progress';
+    fillBtn.textContent = "Use Priya's code";
+    all('.fresh', log).forEach(function (li) { li.remove(); });
+    pending.hidden = false;
+    refresh();
+  }
+  closeBtn.addEventListener('click', closeJob);
+  fillBtn.addEventListener('click', function () {
+    if (closed) { resetJob(); inputs[0].focus(); return; }
+    inputs.forEach(function (i) { i.value = ''; });
+    var gap = reduce ? 0 : 110;
+    CODE.split('').forEach(function (c, j) {
+      setTimeout(function () {
+        inputs[j].value = c;
+        inputs[j].classList.remove('tick'); void inputs[j].offsetWidth; inputs[j].classList.add('tick');
+        if (j === CODE.length - 1) { refresh(); closeBtn.focus(); }
+      }, j * gap);
+    });
+  });
+
+  /* ---------- Reveals ---------- */
+  function onReveal(el) {
+    if (el.id === 'followup-stage') playFollow();
+    if (el.id === 'map-panel') setTimeout(function () { all('.pin-in', pinsG).forEach(function (p) { p.style.transitionDelay = ''; }); }, 1400);
+    if (el.id === 'dash') { drawChart(true); }
+  }
+  var revealEls = all('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('in-view'); onReveal(el); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in-view');
+        onReveal(e.target);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

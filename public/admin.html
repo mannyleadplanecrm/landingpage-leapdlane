@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Leadplane site analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.admin{padding:48px 0 96px}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.login{max-width:440px;margin-top:40px}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.admin .panel{padding:22px 24px}
+.admin .panel.dash{margin-top:32px;padding:0}
+.daily{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:16px}
+.daily span{flex:1;min-width:2px;background:var(--leaf);border-radius:3px 3px 0 0;position:relative}
+.daily span:hover{background:var(--ink)}
+.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.t th,.t td{text-align:left;padding:9px 8px;border-top:1px solid var(--hair);vertical-align:top}
+.t th{font-weight:600;color:var(--muted);font-size:13px;border-top:0}
+.t td.n{text-align:right;font-variant-numeric:tabular-nums}
+.t td small{display:block;color:var(--muted)}
+.scroll{overflow-x:auto}
+.empty{color:var(--muted);font-size:14px;margin-top:12px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg-cell{max-width:420px;white-space:pre-wrap}
+@media (max-width:900px){.admin-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="admin">
+  <div class="wrap">
+    <div class="admin-top">
+      <h1 style="font-size:2.4rem">Site analytics</h1>
+      <div class="tools" id="tools" hidden>
+        <div class="seg" role="group" aria-label="Period" id="days">
+          <button type="button" data-days="7" aria-pressed="false">7 days</button>
+          <button type="button" data-days="30" aria-pressed="true">30 days</button>
+          <button type="button" data-days="90" aria-pressed="false">90 days</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" data-export="submissions">Export submissions</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-export="events">Export clicks</button>
+        <button class="link-btn" type="button" id="logout">Sign out</button>
+      </div>
+    </div>
+
+    <form class="panel login form" id="login">
+      <div class="field"><label for="token">Admin token</label><input id="token" type="password" autocomplete="current-password" required></div>
+      <p class="fine">The ADMIN_TOKEN value from your .env file.</p>
+      <div class="form-foot"><button class="btn btn-ink" type="submit">Open dashboard</button><p class="status-msg" id="login-msg" role="status"></p></div>
+    </form>
+
+    <div id="app" hidden>
+      <div class="panel dash">
+        <dl class="kpis">
+          <div class="kpi"><dt>Visitors</dt><dd><span id="k-visitors">0</span><small id="k-sessions"></small></dd></div>
+          <div class="kpi"><dt>Page views</dt><dd><span id="k-views">0</span></dd></div>
+          <div class="kpi"><dt>Clicks</dt><dd><span id="k-clicks">0</span></dd></div>
+          <div class="kpi"><dt>Form submissions</dt><dd><span id="k-subs">0</span><small id="k-mail"></small></dd></div>
+        </dl>
+        <div style="padding:20px 28px 24px">
+          <p class="box-title">Visitors per day</p>
+          <div class="daily" id="daily"></div>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="panel"><p class="box-title">Most clicked</p><div class="scroll" id="clicks"></div></div>
+        <div class="panel"><p class="box-title">How far visitors get</p><div class="scroll" id="sections"></div></div>
+        <div class="panel"><p class="box-title">Where visitors come from</p><div class="scroll" id="refs"></div></div>
+        <div class="panel"><p class="box-title">Pages</p><div class="scroll" id="pages"></div></div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <div class="admin-top">
+          <p class="box-title">Queries and messages</p>
+          <div class="seg" role="group" aria-label="Type" id="kinds">
+            <button type="button" data-kind="" aria-pressed="true">All</button>
+            <button type="button" data-kind="query" aria-pressed="false">FAQ questions</button>
+            <button type="button" data-kind="contact" aria-pressed="false">Contact</button>
+            <button type="button" data-kind="careers" aria-pressed="false">Careers</button>
+          </div>
+        </div>
+        <div class="scroll" id="subs"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var all = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+  var token = sessionStorage.getItem('il_admin') || '';
+  var days = 30, kind = '';
+  var num = function (n) { return (n || 0).toLocaleString('en-IN'); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function api(path) {
+    return fetch(path, { headers: { Authorization: 'Bearer ' + token } }).then(function (r) {
+      if (r.status === 401 || r.status === 503) return r.json().then(function (b) { throw new Error(b.error); });
+      if (!r.ok) throw new Error('Request failed (' + r.status + ')');
+      return r;
+    });
+  }
+  function table(rows, cols) {
+    if (!rows.length) return '<p class="empty">Nothing yet.</p>';
+    return '<table class="t"><tr>' + cols.map(function (c) { return '<th' + (c.n ? ' style="text-align:right"' : '') + '>' + c.h + '</th>'; }).join('') + '</tr>' +
+      rows.map(function (r) { return '<tr>' + cols.map(function (c) { return '<td' + (c.n ? ' class="n"' : '') + '>' + c.v(r) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+  }
+
+  function loadSummary() {
+    return api('/api/admin/summary?days=' + days).then(function (r) { return r.json(); }).then(function (d) {
+      var t = d.totals;
+      $('k-visitors').textContent = num(t.visitors);
+      $('k-sessions').textContent = num(t.sessions) + ' sessions';
+      $('k-views').textContent = num(t.pageviews);
+      $('k-clicks').textContent = num(t.clicks);
+      $('k-subs').textContent = num(t.submissions);
+      $('k-mail').textContent = d.mailEnabled ? 'Email alerts on' : 'Email alerts off (set SMTP in .env)';
+      var max = Math.max.apply(null, d.daily.map(function (x) { return x.visitors; }).concat(1));
+      $('daily').innerHTML = d.daily.length ? d.daily.map(function (x) {
+        return '<span style="height:' + Math.max(2, x.visitors / max * 100) + '%" title="' + esc(x.day) + ': ' + x.visitors + ' visitors, ' + x.pageviews + ' views, ' + x.clicks + ' clicks"></span>';
+      }).join('') : '<p class="empty">No visits yet.</p>';
+      $('clicks').innerHTML = table(d.topClicks, [
+        { h: 'Clicked', v: function (r) { return esc(r.label || '(no label)') + (r.target ? '<small>' + esc(r.target) + '</small>' : ''); } },
+        { h: 'Section', v: function (r) { return esc(r.section); } },
+        { h: 'Clicks', n: 1, v: function (r) { return num(r.clicks); } },
+        { h: 'People', n: 1, v: function (r) { return num(r.visitors); } }
+      ]);
+      var top = d.sections.length ? d.sections[0].visitors : 1;
+      $('sections').innerHTML = table(d.sections, [
+        { h: 'Section', v: function (r) { return esc(r.section); } },
+        { h: 'Visitors', n: 1, v: function (r) { return num(r.visitors); } },
+        { h: 'Reach', n: 1, v: function (r) { return Math.round(r.visitors / Math.max(t.visitors || 0, top) * 100) + '%'; } }
+      ]);
+      $('refs').innerHTML = table(d.referrers, [
+        { h: 'Source', v: function (r) { return esc(r.source); } },
+        { h: 'Visitors', n: 1, v: function (r) { return num(r.visitors); } }
+      ]);
+      $('pages').innerHTML = table(d.pages, [
+        { h: 'Page', v: function (r) { return esc(r.path); } },
+        { h: 'Views', n: 1, v: function (r) { return num(r.pageviews); } },
+        { h: 'Visitors', n: 1, v: function (r) { return num(r.visitors); } }
+      ]);
+    });
+  }
+  function loadSubs() {
+    return api('/api/admin/submissions?limit=200&kind=' + kind).then(function (r) { return r.json(); }).then(function (d) {
+      $('subs').innerHTML = table(d.rows, [
+        { h: 'When (UTC)', v: function (r) { return esc(r.created_at); } },
+        { h: 'Type', v: function (r) { return esc(r.kind) + (r.topic ? '<small>' + esc(r.topic) + '</small>' : '') + (r.extra && r.extra.role ? '<small>' + esc(r.extra.role) + '</small>' : ''); } },
+        { h: 'From', v: function (r) { return esc(r.name || '') + '<small><a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a></small>' + (r.phone ? '<small>' + esc(r.phone) + '</small>' : '') + (r.company ? '<small>' + esc(r.company) + '</small>' : ''); } },
+        { h: 'Message', v: function (r) {
+          var x = r.extra || {};
+          return '<div class="msg-cell">' + esc(r.message) + '</div>' +
+            (x.plan ? '<small>Plan: ' + esc(x.plan) + '</small>' : '') +
+            (/^https?:\/\//i.test(x.link || '') ? '<small><a href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer">' + esc(x.link) + '</a></small>' : '');
+        } }
+      ]);
+    });
+  }
+  function load() {
+    return Promise.all([loadSummary(), loadSubs()]).then(function () {
+      $('login').hidden = true; $('app').hidden = false; $('tools').hidden = false;
+    }).catch(function (err) {
+      $('login').hidden = false; $('app').hidden = true; $('tools').hidden = true;
+      $('login-msg').className = 'status-msg err';
+      $('login-msg').textContent = err.message;
+    });
+  }
+
+  $('login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    token = $('token').value.trim();
+    sessionStorage.setItem('il_admin', token);
+    load();
+  });
+  $('logout').addEventListener('click', function () { sessionStorage.removeItem('il_admin'); location.reload(); });
+  all('#days button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      days = +b.dataset.days;
+      all('#days button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      loadSummary();
+    });
+  });
+  all('#kinds button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      kind = b.dataset.kind;
+      all('#kinds button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      loadSubs();
+    });
+  });
+  all('[data-export]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      api('/api/admin/export?type=' + b.dataset.export + '&days=' + days).then(function (r) { return r.blob(); }).then(function (blob) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'leadplane-' + b.dataset.export + '.csv';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+    });
+  });
+
+  if (token) load();
+})();
+</script>
+</body>
+</html>

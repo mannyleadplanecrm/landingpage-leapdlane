@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadplane: lead CRM for Indian dealers, from IndiaMART lead to AMC renewal</title>
+<meta name="description" content="Leadplane pulls in leads from IndiaMART, WhatsApp, Meta and more, assigns them to your salespeople, reminds them to follow up, maps every meeting and reports on what's selling. Free for life up to 25 leads a month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="photo" viewBox="0 0 220 130">
+    <rect width="220" height="130" fill="#DDD4C3"/>
+    <rect y="98" width="220" height="32" fill="#CEC3AE"/>
+    <rect x="76" y="16" width="66" height="90" rx="9" fill="#FAF7F0" stroke="#24221D" stroke-width="1.5"/>
+    <rect x="87" y="29" width="44" height="28" rx="4" fill="#DCEADF" stroke="#24221D" stroke-width="1.2"/>
+    <circle cx="109" cy="76" r="5.5" fill="none" stroke="#24221D" stroke-width="1.2"/>
+    <path d="M142 68h15v11" fill="none" stroke="#24221D" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M157 86c-2.4 3.4-3.6 5.4-3.6 6.8a3.6 3.6 0 0 0 7.2 0c0-1.4-1.2-3.4-3.6-6.8z" fill="#6E9BB8"/>
+    <circle cx="188" cy="30" r="14" fill="#2F6A54"/>
+    <path d="M181.5 30.5l4.5 4.5 8.5-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 26 26">
+    <circle cx="13" cy="13" r="11.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M13 6.5V13l4.5 2.75" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 16 16">
+    <path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="geo" viewBox="0 0 16 16">
+    <path d="M8 15s5-4.6 5-8.6A5 5 0 0 0 3 6.4C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="8" cy="6.5" r="1.8" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Leadplane home"><svg aria-hidden="true"><use href="#mark"/></svg>Leadplane</a>
+    <ul class="nav-links">
+      <li><a href="#followup">Leads</a></li>
+      <li><a href="#meetings">Meetings</a></li>
+      <li><a href="#reports">Reports</a></li>
+      <li><a href="service.html">Service</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a class="btn btn-ink btn-sm" href="http://localhost:3005" data-signup>Start free</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">Every lead, from every source, assigned and followed up automatically.</h1>
+        <p class="lede">Leadplane pulls in leads from IndiaMART, WhatsApp, Meta and the other places your customers find you. Each one goes straight to the right salesperson, who gets reminded to call, meet and report back.</p>
+        <div class="actions">
+          <a class="btn btn-ink" href="http://localhost:3005" data-signup>Start free</a>
+          <a class="btn btn-ghost" href="#pricing">See pricing</a>
+        </div>
+        <p class="fine">Free for life up to 25 leads a month.</p>
+      </div>
+
+      <div class="stage feed-stage" id="journey-stage">
+        <div class="journey" id="journey" role="img" aria-label="Animation: Rahul Mehta's IndiaMART lead arrives and is assigned to Anita, moves through the sales dashboard from new to quotation to a won order, then goes onto the service schedule with his AMC on UPI AutoPay.">
+          <div class="feed-head">
+            <strong class="j-title" id="j-title">New leads</strong>
+            <ol class="j-track" id="j-track" aria-hidden="true"><li class="on">Queue</li><li>Dashboard</li><li>Sale</li><li>Service</li></ol>
+          </div>
+          <div class="j-body" id="j-body" aria-hidden="true">
+            <div class="j-scene on" id="scene-queue">
+              <ol class="feed-list" id="feed">
+                <li class="lead"><div class="lead-clip"><div class="lead-inner"><div class="lead-main"><div class="lead-top"><span class="src">IndiaMART</span><span>11:14 am</span></div><strong>Rahul Mehta, Whitefield</strong><p>Needs RO purifiers for 3 office floors</p></div><span class="assign-pill assigned p-anita">Anita</span></div></div></li>
+                <li class="lead"><div class="lead-clip"><div class="lead-inner"><div class="lead-main"><div class="lead-top"><span class="src">WhatsApp</span><span>11:11 am</span></div><strong>Sneha Kulkarni, HSR Layout</strong><p>Price for a 1.5 ton inverter AC?</p></div><span class="assign-pill assigned p-vikram">Vikram</span></div></div></li>
+                <li class="lead"><div class="lead-clip"><div class="lead-inner"><div class="lead-main"><div class="lead-top"><span class="src">Facebook ad</span><span>11:06 am</span></div><strong>Mohammed Irfan, Hebbal</strong><p>Rooftop solar for a 2BHK, around 3 kW</p></div><span class="assign-pill assigned p-sana">Sana</span></div></div></li>
+                <li class="lead"><div class="lead-clip"><div class="lead-inner"><div class="lead-main"><div class="lead-top"><span class="src">Website</span><span>11:03 am</span></div><strong>Kavya Reddy, Indiranagar</strong><p>Water softener for a 40-flat apartment</p></div><span class="assign-pill assigned p-anita">Anita</span></div></div></li>
+              </ol>
+              <div class="feed-foot"><span id="feed-count">6 leads today, all assigned</span><span class="live"><i></i>Live</span></div>
+            </div>
+
+            <div class="j-scene" id="scene-pipe">
+              <dl class="j-kpis">
+                <div><dt>Open pipeline</dt><dd id="j-open">₹24.8L</dd></div>
+                <div><dt>Won this month</dt><dd id="j-won">46</dd></div>
+                <div><dt>Revenue</dt><dd id="j-rev">₹36.8L</dd></div>
+              </dl>
+              <div class="pipe">
+                <div class="pipe-col">
+                  <p class="pipe-h">New <span id="c-new">12</span></p>
+                  <div class="deal slot" data-slot="new"><strong>Rahul Mehta</strong><small>RO purifiers, 3 floors</small><span class="deal-foot"><b>₹1.8L</b><span class="assign-pill">Anita</span></span></div>
+                  <div class="deal"><strong>Kavya Reddy</strong><small>Water softener, 40 flats</small><span class="deal-foot"><b>₹3.2L</b><span class="assign-pill assigned p-anita">Anita</span></span></div>
+                  <div class="deal"><strong>Deepa S</strong><small>UPS for a clinic</small><span class="deal-foot"><b>₹65K</b><span class="assign-pill assigned p-sana">Sana</span></span></div>
+                </div>
+                <div class="pipe-col">
+                  <p class="pipe-h">Quotation <span id="c-quote">7</span></p>
+                  <div class="deal slot" data-slot="quote"><strong>Rahul Mehta</strong><small>RO purifiers, 3 floors</small><span class="deal-foot"><b>₹1.8L</b><span class="assign-pill">Anita</span></span></div>
+                  <div class="deal"><strong>Mohammed Irfan</strong><small>Rooftop solar, 3 kW</small><span class="deal-foot"><b>₹1.9L</b><span class="assign-pill assigned p-sana">Sana</span></span></div>
+                  <div class="deal"><strong>Sneha Kulkarni</strong><small>Inverter AC, 1.5 ton</small><span class="deal-foot"><b>₹48K</b><span class="assign-pill assigned p-vikram">Vikram</span></span></div>
+                </div>
+                <div class="pipe-col">
+                  <p class="pipe-h">Won <span id="c-won">5</span></p>
+                  <div class="deal slot" data-slot="won"><strong>Rahul Mehta</strong><small>RO purifiers, 3 floors</small><span class="deal-foot"><b>₹1.8L</b><span class="assign-pill">Anita</span></span></div>
+                  <div class="deal won"><strong>Neha Joshi</strong><small>RO purifier + AMC</small><span class="deal-foot"><b>₹32K</b><span class="assign-pill assigned p-anita">Anita</span></span></div>
+                  <div class="deal won"><strong>Karan Bhat</strong><small>Split AC, 2 units</small><span class="deal-foot"><b>₹96K</b><span class="assign-pill assigned p-vikram">Vikram</span></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="j-scene" id="scene-svc">
+              <div class="svc-sum">
+                <p class="calc-label">Renewing on UPI AutoPay this year</p>
+                <p class="svc-big" id="j-amc">₹1,24,800</p>
+                <p class="calc-sub" id="j-units">52 units on the service clock</p>
+              </div>
+              <ol class="svc-rows">
+                <li class="slot" data-slot="svc"><div><strong>Rahul Mehta</strong><small>6 RO purifiers, Whitefield</small></div><span class="amt-s">₹2,400</span><span class="chip-s ok">AutoPay active</span></li>
+                <li><div><strong>Priya Nair</strong><small>RO purifier, Indiranagar</small></div><span class="amt-s">₹2,400</span><span class="chip-s ok">AutoPay active</span></li>
+                <li><div><strong>Arvind Rao</strong><small>Split AC, HSR Layout</small></div><span class="amt-s">₹3,600</span><span class="chip-s ok">AutoPay active</span></li>
+                <li><div><strong>Meera Iyer</strong><small>Water softener, Indiranagar</small></div><span class="amt-s">₹4,200</span><span class="chip-s due">Renews 3 Dec</span></li>
+              </ol>
+            </div>
+
+            <div class="traveler" id="traveler" data-layer="lead">
+              <div class="t-layer t-lead"><div class="lead-main"><div class="lead-top"><span class="src">IndiaMART</span><span>11:14 am</span></div><strong>Rahul Mehta, Whitefield</strong><p>Needs RO purifiers for 3 office floors</p></div><span class="assign-pill assigned p-anita">Anita</span></div>
+              <div class="t-layer t-deal"><strong>Rahul Mehta</strong><small>RO purifiers, 3 floors</small><span class="deal-foot"><b>₹1.8L</b><span class="assign-pill assigned p-anita">Anita</span></span><span class="won-tag">Won</span></div>
+              <div class="t-layer t-unit"><div><strong>Rahul Mehta</strong><small>6 RO purifiers, Whitefield</small></div><span class="amt-s">₹2,400</span><span class="chip-s ok">AutoPay active</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="toast" id="toast" aria-hidden="true">
+          <span class="avatar">LP</span>
+          <div><strong id="toast-title">WhatsApp to Anita</strong><p id="toast-text">New IndiaMART lead: Rahul Mehta, Whitefield. Call before 11:30 am.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section class="sources" aria-label="Lead sources">
+    <div class="wrap">
+      <div>
+        <p class="sources-lead">Leads arrive on their own from</p>
+        <p class="sources-list">IndiaMART, WhatsApp, Facebook and Instagram ads, JustDial, TradeIndia, website forms and your email inbox.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dealer problems -->
+  <section class="problems" id="problems" aria-labelledby="problems-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="problems-title">Where dealers lose sales today</h2>
+        <p>Most dealers don't lose a sale to a better product. They lose it to a late call, a lead stuck in someone's phone or a follow-up nobody made. This is what Leadplane fixes.</p>
+      </div>
+      <ol class="problem-list">
+        <li class="problem">
+          <p class="p-num" aria-hidden="true">01</p>
+          <div class="p-pain"><p class="p-kicker">The problem</p><h3>IndiaMART leads wait hours for a call</h3><p>The same enquiry usually reaches several suppliers, and the first one to call tends to win. By evening, the buyer has already chosen someone else.</p></div>
+          <div class="p-fix"><p class="p-kicker">With Leadplane</p><p>Every lead is assigned the moment it arrives, and the salesperson gets it on WhatsApp with a call-by time. Uncalled leads get a second nudge.</p><p class="p-save"><svg aria-hidden="true"><use href="#check"/></svg>Win the leads you already pay for</p></div>
+        </li>
+        <li class="problem">
+          <p class="p-num" aria-hidden="true">02</p>
+          <div class="p-pain"><p class="p-kicker">The problem</p><h3>Leads live in phones, notebooks and Excel</h3><p>Nobody can see the full list, two people call the same customer, and when a salesperson leaves, their leads leave with them.</p></div>
+          <div class="p-fix"><p class="p-kicker">With Leadplane</p><p>Leads from every source land in one place that you own. You see who has what, and reassign in a tap when someone leaves.</p><p class="p-save"><svg aria-hidden="true"><use href="#check"/></svg>No lead walks out the door</p></div>
+        </li>
+        <li class="problem">
+          <p class="p-num" aria-hidden="true">03</p>
+          <div class="p-pain"><p class="p-kicker">The problem</p><h3>Quotes go out and nobody follows up</h3><p>The customer said "let me think". Two weeks later nobody has called back, and the order goes to whoever did.</p></div>
+          <div class="p-fix"><p class="p-kicker">With Leadplane</p><p>After every meeting the salesperson taps an outcome, and Leadplane sets the next reminder on its own.</p><p class="p-save"><svg aria-hidden="true"><use href="#check"/></svg>Every quote gets its follow-up</p></div>
+        </li>
+        <li class="problem">
+          <p class="p-num" aria-hidden="true">04</p>
+          <div class="p-pain"><p class="p-kicker">The problem</p><h3>You can't tell which meetings happened</h3><p>Field days are reported at 7 pm from memory. You pay for petrol and time without knowing where it went.</p></div>
+          <div class="p-fix"><p class="p-kicker">With Leadplane</p><p>Each check-in is geo-tagged against the customer's address, so a logged meeting is one that happened there.</p><p class="p-save"><svg aria-hidden="true"><use href="#check"/></svg>Pay for real visits, not reports</p></div>
+        </li>
+        <li class="problem">
+          <p class="p-num" aria-hidden="true">05</p>
+          <div class="p-pain"><p class="p-kicker">The problem</p><h3>Evenings go on copying leads and chasing updates</h3><p>Someone copies enquiries into a sheet, someone else asks "any update?" on WhatsApp, and you still don't know what's selling.</p></div>
+          <div class="p-fix"><p class="p-kicker">With Leadplane</p><p>Leads, follow-ups and outcomes are recorded as they happen, and reports show which source and which salesperson brings in money.</p><p class="p-save"><svg aria-hidden="true"><use href="#check"/></svg>Hours back for your team every week</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Assignment and follow-up -->
+  <section class="feature" id="followup" aria-labelledby="followup-title">
+    <div class="wrap feature-grid flip">
+      <div class="feature-copy">
+        <h2 id="followup-title">Assigned the moment it arrives, followed up every time</h2>
+        <p class="body">Set the rules once. Each new lead goes to a salesperson right away, and Leadplane reminds them on WhatsApp to call, to meet and to log how it went.</p>
+        <dl class="facts">
+          <div><dt>Assignment rules you control</dt><dd>Route leads by source, city or product, or rotate them evenly across the team.</dd></div>
+          <div><dt>Reminders before every call and meeting</dt><dd>Salespeople get a WhatsApp nudge with the customer's details and the time. Uncalled leads get a second nudge.</dd></div>
+          <div><dt>The outcome in one tap</dt><dd>After a meeting they pick closed, moved ahead or second meeting, and the pipeline updates itself.</dd></div>
+        </dl>
+      </div>
+
+      <div class="stage phone-stage reveal" id="followup-stage">
+        <div class="dial" aria-hidden="true"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="chat-head">
+              <span class="avatar" aria-hidden="true">LP</span>
+              <div><strong>Leadplane</strong><span>Messages to Anita</span></div>
+            </div>
+            <div class="chat" id="fchat" role="log" aria-label="Example WhatsApp reminders sent to a salesperson">
+              <div class="day" data-step>Today</div>
+              <div class="msg in" data-step><p><b>New IndiaMART lead</b><br>Rahul Mehta, Whitefield<br>Needs RO purifiers for 3 office floors.<br>Call before 11:30 am.</p><time>11:14 am</time></div>
+              <div class="msg in" data-step><p>Rahul Mehta hasn't been called yet. 5 minutes left to call.</p><time>11:25 am</time></div>
+              <div class="msg in" data-step><p>Meeting with Rahul Mehta at 4:00 pm, ITPL Road, Whitefield. Check in when you reach.</p><time>3:15 pm</time></div>
+              <div class="msg in" data-step><p>How did the meeting with Rahul Mehta go?</p><time>4:52 pm</time></div>
+              <div class="quick" id="quick" role="group" aria-label="Reply with the meeting outcome">
+                <button type="button" data-answer="closed">Closed</button>
+                <button type="button" data-answer="ahead">Moved ahead</button>
+                <button type="button" data-answer="second">Second meeting</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="chip-row">
+          <p class="status-chip" id="fchip" aria-live="polite"><span class="chip-dot" aria-hidden="true"></span><span id="fchip-text">Rahul Mehta: meeting done, outcome pending</span></p>
+          <button class="link-btn" id="freset" type="button" hidden>Try another answer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meetings map -->
+  <section class="feature" id="meetings" aria-labelledby="meetings-title">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <h2 id="meetings-title">Every meeting in your city, on one map</h2>
+        <p class="body">See where your team is meeting customers today, by salesperson and time. Each check-in is geo-tagged against the customer's address, so a logged meeting is one that happened there.</p>
+        <dl class="facts">
+          <div><dt>Filter by salesperson</dt><dd>See each person's day at a glance, from the first meeting to the last.</dd></div>
+          <div><dt>Geo-tagged check-ins</dt><dd>Location is recorded once, at check-in, and matched to the meeting address. Nobody is tracked through the day.</dd></div>
+        </dl>
+      </div>
+
+      <div class="panel map-panel reveal" id="map-panel">
+        <div class="chips" role="group" aria-label="Show meetings for">
+          <button class="chip" type="button" data-person="all" aria-pressed="true">Everyone</button>
+          <button class="chip" type="button" data-person="anita" aria-pressed="false"><i style="background:var(--s1)"></i>Anita</button>
+          <button class="chip" type="button" data-person="vikram" aria-pressed="false"><i style="background:var(--s3)"></i>Vikram</button>
+          <button class="chip" type="button" data-person="sana" aria-pressed="false"><i style="background:var(--s2)"></i>Sana</button>
+        </div>
+        <div class="map-wrap">
+          <div class="map-scroll" id="map-scroll">
+            <svg class="map" id="map" viewBox="0 0 640 440" role="group" aria-label="Illustrated map of today's meetings across Bengaluru">
+              <rect width="640" height="440" fill="#ECE6D8"/>
+              <g fill="#E3DCCB">
+                <rect x="40" y="70" width="90" height="60" rx="14"/>
+                <rect x="520" y="300" width="80" height="70" rx="14"/>
+                <rect x="150" y="360" width="100" height="50" rx="14"/>
+                <rect x="470" y="60" width="110" height="60" rx="14"/>
+              </g>
+              <g fill="#D3DFE3">
+                <path d="M258 96c10-9 34-8 40 4s-5 24-20 24-28-17-20-28z"/>
+                <path d="M350 186c9-7 25-5 29 4s-4 18-16 18-20-14-13-22z"/>
+                <path d="M424 290c15-11 48-9 57 4s-9 26-31 26-37-17-26-30z"/>
+                <path d="M196 262c8-6 22-5 26 3s-3 15-13 15-19-11-13-18z"/>
+              </g>
+              <g fill="none" stroke-linecap="round" stroke="#FBF8F2">
+                <ellipse cx="340" cy="236" rx="152" ry="120" stroke-width="7"/>
+                <g stroke-width="6">
+                  <path d="M332 222C326 170 302 128 298 0"/>
+                  <path d="M332 222C420 214 520 198 640 204"/>
+                  <path d="M332 222C380 290 430 360 472 440"/>
+                  <path d="M332 222C320 300 302 380 296 440"/>
+                  <path d="M332 222C270 270 190 330 96 440"/>
+                  <path d="M332 222C250 226 150 230 0 238"/>
+                  <path d="M332 222C270 180 180 110 70 0"/>
+                  <path d="M332 222C380 170 430 120 470 0"/>
+                </g>
+                <g stroke-width="2.5" opacity=".9">
+                  <path d="M120 150C200 160 260 150 300 130"/>
+                  <path d="M380 260C430 250 470 262 520 250"/>
+                  <path d="M250 300C290 320 340 330 390 320"/>
+                  <path d="M420 120C450 160 470 200 488 244"/>
+                  <path d="M180 200C200 240 230 270 250 300"/>
+                  <path d="M520 260C540 300 560 340 600 360"/>
+                  <path d="M360 60C380 90 400 110 430 130"/>
+                </g>
+              </g>
+              <g id="pins"></g>
+            </svg>
+          </div>
+        </div>
+        <div class="meet-card" id="meet-card" aria-live="polite"></div>
+        <div class="map-legend" aria-hidden="true"><span><i class="lg-dot"></i>Checked in</span><span><i class="lg-ring"></i>Upcoming</span><span>Illustrative map, not to scale</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reports -->
+  <section class="feature" id="reports" aria-labelledby="reports-title">
+    <div class="wrap">
+      <div class="reports-head">
+        <h2 id="reports-title">Know what's selling, and who's selling it</h2>
+        <p>The lead dashboard shows where leads come from and how fast your team responds. Reports add trends over time, your sales heroes and the drivers behind won deals.</p>
+      </div>
+
+      <div class="panel dash reveal" id="dash">
+        <div class="dash-top">
+          <div><h3>Sales dashboard</h3><p>Example data for a dealer with three salespeople</p></div>
+          <div class="seg" role="group" aria-label="Period">
+            <button type="button" data-period="month" aria-pressed="true">This month</button>
+            <button type="button" data-period="quarter" aria-pressed="false">This quarter</button>
+          </div>
+        </div>
+        <dl class="kpis">
+          <div class="kpi"><dt>Leads</dt><dd><span id="k-leads">418</span><small id="k-leads-sub">from 6 sources</small></dd></div>
+          <div class="kpi"><dt>Assigned within 5 minutes</dt><dd><span id="k-fast">97%</span><small>of all leads</small></dd></div>
+          <div class="kpi"><dt>Meetings</dt><dd><span id="k-meet">136</span><small id="k-meet-sub">92% checked in on site</small></dd></div>
+          <div class="kpi"><dt>Won</dt><dd><span id="k-won">47</span><small id="k-won-sub">₹38.6 lakh in orders</small></dd></div>
+        </dl>
+        <div class="dash-grid">
+          <div class="chart-box" id="chart-box">
+            <p class="box-title">Leads per week, by source</p>
+            <div class="legend" id="legend"></div>
+            <div class="chart" id="chart"></div>
+            <div class="tip" id="tip" role="tooltip"></div>
+            <table class="sr-only" id="chart-table"></table>
+          </div>
+          <div class="heroes-box">
+            <p class="box-title">Heroes</p>
+            <ol class="heroes" id="heroes"></ol>
+          </div>
+        </div>
+        <div class="drivers">
+          <p class="box-title">Leading sales drivers</p>
+          <ul>
+            <li>Leads called within 15 minutes were won 2.3 times as often as leads called later.<span>Response time</span></li>
+            <li>Site visits converted at 34%, against 19% for phone calls alone.<span>Meeting type</span></li>
+            <li>IndiaMART leads from Whitefield and HSR Layout closed fastest, in 6 days on average.<span>Source and area</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- After the sale -->
+  <section class="feature" id="service" aria-labelledby="service-title">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
+        <h2 id="service-title">After the sale: service, AMC and proof of visit</h2>
+        <p class="body">For dealers who install what they sell. Every unit stays on a service schedule, AMC renewals collect themselves and every visit is proven.</p>
+        <div class="tabs" role="tablist" aria-label="Service features">
+          <button class="tab" role="tab" id="tab-clock" aria-controls="tp-clock" aria-selected="true" tabindex="0" type="button">
+            <strong>Service clock</strong>
+            <span class="tab-desc"><span><span>Every installed unit gets a due date from its install date. Each Monday, the week's visits go to technicians by area.</span></span></span>
+          </button>
+          <button class="tab" role="tab" id="tab-amc" aria-controls="tp-amc" aria-selected="false" tabindex="-1" type="button">
+            <strong>AMC on UPI AutoPay</strong>
+            <span class="tab-desc"><span><span>Customers approve a yearly UPI AutoPay mandate at installation, so renewals arrive without a sales call. They can cancel from their UPI app at any time.</span></span></span>
+          </button>
+          <button class="tab" role="tab" id="tab-proof" aria-controls="tp-proof" aria-selected="false" tabindex="-1" type="button">
+            <strong>Proof of visit</strong>
+            <span class="tab-desc"><span><span>Customers confirm the slot by replying 1 or 2, get a message when the technician is on the way, and share a 4-digit code once the work is done. Jobs close only with that code and a photo.</span></span></span>
+          </button>
+        </div>
+        <p class="more"><a class="link-btn" href="service.html">See Leadplane Service, our full service management CRM</a></p>
+      </div>
+
+      <div class="reveal">
+        <!-- Service clock -->
+        <div class="tab-panel" role="tabpanel" id="tp-clock" aria-labelledby="tab-clock">
+          <div class="panel board">
+            <div class="board-head">
+              <div><h3>Due this week</h3><p>Mon 30 Nov to Sat 5 Dec, 7 units</p></div>
+              <button class="btn btn-ink btn-sm" id="assign" type="button">Assign by area</button>
+            </div>
+            <ol class="rows">
+              <li class="row"><div class="who"><strong>Arvind Rao</strong><small>HSR Layout</small></div><div class="what">Split AC, 1.5 ton<small>Every 6 months</small></div><div class="due">Mon 30 Nov</div><div class="tech"><span class="assign-pill" data-tech="Imran">Unassigned</span></div></li>
+              <li class="row"><div class="who"><strong>Fatima Sheikh</strong><small>Koramangala</small></div><div class="what">RO purifier<small>Every 6 months</small></div><div class="due">Tue 1 Dec</div><div class="tech"><span class="assign-pill" data-tech="Imran">Unassigned</span></div></li>
+              <li class="row"><div class="who"><strong>Deepak Gowda</strong><small>Jayanagar</small></div><div class="what">Inverter battery<small>Every 3 months</small></div><div class="due">Wed 2 Dec</div><div class="tech"><span class="assign-pill" data-tech="Suresh">Unassigned</span></div></li>
+              <li class="row"><div class="who"><strong>Priya Nair</strong><small>Indiranagar</small></div><div class="what">RO purifier<small>Every 6 months</small></div><div class="due">Thu 3 Dec</div><div class="tech"><span class="assign-pill" data-tech="Ramesh">Unassigned</span></div></li>
+              <li class="row"><div class="who"><strong>Meera Iyer</strong><small>Indiranagar</small></div><div class="what">Water softener<small>Every 6 months</small></div><div class="due">Thu 3 Dec</div><div class="tech"><span class="assign-pill" data-tech="Ramesh">Unassigned</span></div></li>
+              <li class="row"><div class="who"><strong>Karthik Shetty</strong><small>Whitefield</small></div><div class="what">Rooftop solar<small>Every 3 months</small></div><div class="due">Fri 4 Dec</div><div class="tech"><span class="assign-pill" data-tech="Ramesh">Unassigned</span></div></li>
+              <li class="row"><div class="who"><strong>Lakshmi Menon</strong><small>Jayanagar</small></div><div class="what">Split AC, 1 ton<small>Every 6 months</small></div><div class="due">Sat 5 Dec</div><div class="tech"><span class="assign-pill" data-tech="Suresh">Unassigned</span></div></li>
+            </ol>
+            <p class="board-foot" id="assign-note" aria-live="polite">This runs on its own every Monday at 8 am. Press the button to see it.</p>
+          </div>
+        </div>
+
+        <!-- AutoPay AMC -->
+        <div class="tab-panel" role="tabpanel" id="tp-amc" aria-labelledby="tab-amc" hidden>
+          <div class="stage mandate-stage">
+            <div class="mandate" id="mandate" role="img" aria-label="Example UPI AutoPay mandate: Aqua Care Solutions, 2,400 rupees every year for the RO purifier AMC, first debit 3 June 2027">
+              <p class="m-kicker">UPI AutoPay request</p>
+              <div class="m-payee"><span class="avatar" aria-hidden="true">AC</span><div><strong>Aqua Care Solutions</strong><span>aquacare.amc@upi</span></div></div>
+              <p class="m-amount">₹2,400</p>
+              <p class="m-freq">Every year, for the RO purifier AMC</p>
+              <dl class="m-rows">
+                <div><dt>First debit</dt><dd>3 Jun 2027</dd></div>
+                <div><dt>Valid until</dt><dd>3 Jun 2031</dd></div>
+                <div><dt>Unit</dt><dd>RO purifier, AQ-23817</dd></div>
+              </dl>
+              <div class="m-approve" aria-hidden="true">
+                <span class="m-before">Approve with UPI PIN</span>
+                <span class="m-after"><svg><use href="#check"/></svg>AutoPay active</span>
+              </div>
+              <p class="m-status">Approved at installation, 3 Jun 2026</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proof of visit -->
+        <div class="tab-panel" role="tabpanel" id="tp-proof" aria-labelledby="tab-proof" hidden>
+          <div class="proof">
+            <div class="panel job" id="job">
+              <div class="job-top"><span>Today, 11:38 am</span><span class="job-state" id="job-state">In progress</span></div>
+              <h3>Priya Nair</h3>
+              <p class="job-meta">Indiranagar. RO purifier, 6-month service.</p>
+              <div class="photo-row">
+                <svg class="thumb" viewBox="0 0 220 130" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#photo"/></svg>
+                <div><strong>1 photo added</strong><small>New sediment filter fitted</small></div>
+              </div>
+              <p class="otp-label" id="otp-label">Customer's 4-digit code</p>
+              <div class="otp" id="otp" role="group" aria-labelledby="otp-label">
+                <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+              </div>
+              <div class="job-actions">
+                <button class="btn btn-ink" id="close-job" type="button" disabled>Close job</button>
+                <button class="link-btn" id="fill-code" type="button">Use Priya's code</button>
+              </div>
+              <p class="status-msg" id="otp-msg" role="status"></p>
+            </div>
+            <div class="owner">
+              <h3>What the owner sees</h3>
+              <ol class="log" id="log">
+                <li><time>10:41 am</time><span>Ramesh left for Priya Nair. Arrival time of 11:10 am sent to her on WhatsApp.</span></li>
+                <li class="pending" id="pending"><time>Now</time><span>Waiting for Priya's code</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Savings calculator -->
+  <section class="savings" id="savings" aria-labelledby="savings-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="savings-title">What faster follow-up is worth to you</h2>
+        <p>Put in your own numbers to see the sales you could win back and the hours your team could save each month.</p>
+      </div>
+      <div class="panel calc" data-calc="sales">
+        <div class="calc-inputs">
+          <div class="field"><label for="s-leads">Leads a month</label><input id="s-leads" name="leads" type="number" inputmode="numeric" min="0" value="300"></div>
+          <div class="field"><label for="s-order">Average order value (₹)</label><input id="s-order" name="order" type="number" inputmode="numeric" min="0" step="500" value="25000"></div>
+          <div class="field"><label for="s-slip">Leads that slip through today (%)</label><input id="s-slip" name="slip" type="number" inputmode="numeric" min="0" max="100" value="20"></div>
+          <div class="field"><label for="s-close">Your close rate (%)</label><input id="s-close" name="close" type="number" inputmode="numeric" min="0" max="100" value="10"></div>
+          <div class="field"><label for="s-people">Salespeople</label><input id="s-people" name="people" type="number" inputmode="numeric" min="0" value="3"></div>
+          <div class="field"><label for="s-min">Minutes a day each spends on manual updates</label><input id="s-min" name="minutes" type="number" inputmode="numeric" min="0" value="45"></div>
+          <p class="fine">Leads slip through when they're called late, never called or never followed up after a quote.</p>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="calc-res"><p class="calc-label">Extra sales a month</p><p class="calc-big" data-out="revenue">₹75,000</p><p class="calc-sub" data-out="revenue-sub">₹9 lakh a year</p></div>
+          <div class="calc-res"><p class="calc-label">Hours saved a month</p><p class="calc-big" data-out="hours">59</p><p class="calc-sub" data-out="hours-sub">about 7 working days, every month</p></div>
+          <p class="fine">An estimate, not a promise. It assumes Leadplane wins back half the leads that slip through today at your normal close rate, and saves the minutes you entered over 26 working days.</p>
+          <a class="btn btn-ink" href="contact.html?topic=demo" data-demo data-track="Savings: Book a demo">Book a 15-min demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="pricing-head">
+        <h2 id="pricing-title">Start free. Pay as your team grows.</h2>
+        <p>Prices are per user, per month. Paid plans differ only by team size, and every one includes automatic assignment, follow-up reminders, the meetings map and reports. Add AI analytics to any paid plan, and pay yearly to save 17% on the total.</p>
+      </div>
+
+      <div class="price-controls">
+        <div class="ai-row">
+          <button class="switch" id="ai-switch" type="button" role="switch" aria-checked="false" aria-labelledby="ai-title" aria-describedby="ai-desc"><span class="knob"></span></button>
+          <div>
+            <p class="ai-title" id="ai-title">Show prices with AI analytics</p>
+            <!-- Placeholder: replace with one line on what AI analytics does once the feature is defined -->
+            <p class="ai-desc" id="ai-desc">Scores every lead hot, warm or cold, and tells you which leads are going cold and who dropped them.</p>
+          </div>
+        </div>
+        <div class="billing">
+          <p class="billing-label" id="billing-label">Billing</p>
+          <div class="seg" id="billing" role="group" aria-labelledby="billing-label">
+            <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" data-billing="yearly" aria-pressed="false">Yearly <span class="save">save 17%</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="plans" id="plans">
+        <article class="plan">
+          <p class="plan-name">Free</p>
+          <p class="plan-for">To get started</p>
+          <p class="price"><span class="amt">₹0</span><span class="per">free for life</span></p>
+          <p class="billed">Upgrade any time</p>
+          <p class="addon">AI not available on Free</p>
+          <a class="btn btn-ink" href="http://localhost:3005" data-signup>Start free</a>
+          <ul class="incl">
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Basic CRM</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Automatic lead ingestion</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Up to 25 leads a month</li>
+          </ul>
+        </article>
+        <article class="plan" data-users="3" data-seat="299" data-ai="133">
+          <p class="plan-name">Up to 3 users</p>
+          <p class="plan-for">For a small sales team</p>
+          <p class="price"><s class="was">₹299</s><span class="amt">₹299</span><span class="per">/user/month</span></p>
+          <p class="billed">Billed monthly</p>
+          <p class="addon">Add AI for ₹133/user/month</p>
+          <a class="btn btn-ghost" href="contact.html?topic=sales&amp;plan=Up+to+3+users" data-track="Choose plan: up to 3 users">Choose plan</a>
+          <ul class="incl">
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Up to 3 users</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Lead ingestion from 3 sources</li>
+            <li class="ai-item"><svg aria-hidden="true"><use href="#check"/></svg>AI analytics</li>
+          </ul>
+        </article>
+        <article class="plan" data-users="8" data-seat="187" data-ai="75">
+          <p class="plan-name">Up to 8 users</p>
+          <p class="plan-for">For a growing team</p>
+          <p class="price"><s class="was">₹187</s><span class="amt">₹187</span><span class="per">/user/month</span></p>
+          <p class="billed">Billed monthly</p>
+          <p class="addon">Add AI for ₹75/user/month</p>
+          <a class="btn btn-ghost" href="contact.html?topic=sales&amp;plan=Up+to+8+users" data-track="Choose plan: up to 8 users">Choose plan</a>
+          <ul class="incl">
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Up to 8 users</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Everything in the 3-user plan</li>
+            <li class="ai-item"><svg aria-hidden="true"><use href="#check"/></svg>AI analytics</li>
+          </ul>
+        </article>
+        <article class="plan" data-users="12" data-seat="216" data-ai="83">
+          <p class="plan-name">Up to 12 users</p>
+          <p class="plan-for">For a full sales floor</p>
+          <p class="price"><s class="was">₹216</s><span class="amt">₹216</span><span class="per">/user/month</span></p>
+          <p class="billed">Billed monthly</p>
+          <p class="addon">Add AI for ₹83/user/month</p>
+          <a class="btn btn-ghost" href="contact.html?topic=sales&amp;plan=Up+to+12+users" data-track="Choose plan: up to 12 users">Choose plan</a>
+          <ul class="incl">
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Up to 12 users</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Everything in the 8-user plan</li>
+            <li class="ai-item"><svg aria-hidden="true"><use href="#check"/></svg>AI analytics</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="enterprise">
+        <div><h3>Enterprise</h3><p>For larger teams or a custom setup.</p></div>
+        <a class="btn btn-ghost" href="contact.html?topic=sales">Contact sales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <!-- Competitor facts are from each vendor's India pricing and feature pages, November 2026. Re-check before major campaigns. -->
+  <section class="compare" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="compare-head">
+        <h2 id="compare-title">Built for dealers, priced for dealers</h2>
+        <p>Zoho CRM's free edition is a good general-purpose CRM. Leadplane is built for dealers who get leads from IndiaMART and WhatsApp, send people out to meet customers and service what they install.</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="panel vs">
+          <div class="vs-scroll">
+            <table>
+              <caption class="sr-only">Leadplane compared with the Zoho CRM free edition</caption>
+              <thead>
+                <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="us">Leadplane<small>Free, then from ₹155/user</small></th><th scope="col">Zoho CRM<small>Free edition</small></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">IndiaMART leads arrive on their own</th><td class="us"><svg aria-hidden="true"><use href="#check"/></svg>Included</td><td>Web forms only</td></tr>
+                <tr><th scope="row">Each lead assigned to a salesperson the moment it arrives</th><td class="us"><svg aria-hidden="true"><use href="#check"/></svg>By source, city or product</td><td>Up to 5 workflow rules</td></tr>
+                <tr><th scope="row">Follow-up reminders on WhatsApp</th><td class="us"><svg aria-hidden="true"><use href="#check"/></svg>Before every call and meeting</td><td>In-app reminders</td></tr>
+                <tr><th scope="row">Meetings map with geo-tagged check-ins</th><td class="us"><svg aria-hidden="true"><use href="#check"/></svg>Included</td><td>Not on Free</td></tr>
+                <tr><th scope="row">Service schedule and AMC renewals on UPI AutoPay</th><td class="us"><svg aria-hidden="true"><use href="#check"/></svg>Included</td><td>Not included</td></tr>
+                <tr><th scope="row">Proof of visit with customer code and photo</th><td class="us"><svg aria-hidden="true"><use href="#check"/></svg>Included</td><td>Not included</td></tr>
+                <tr><th scope="row">When a 4th person joins</th><td class="us">₹155/user/month on the 8-user plan, billed yearly</td><td>Everyone moves to Standard at ₹800/user/month, billed yearly</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel costs reveal" id="costs">
+          <h3>What heavier CRMs cost</h3>
+          <p>Per user, per month, billed yearly, before GST</p>
+          <ul class="cost-list">
+            <li class="us"><span class="nm">Leadplane<small>Paid plans, billed yearly</small></span><span class="val">from ₹155</span><span class="bar"><span style="--w:2%"></span></span></li>
+            <li><span class="nm">Zoho CRM Professional</span><span class="val">₹1,400</span><span class="bar"><span style="--w:17%"></span></span></li>
+            <li><span class="nm">Zoho CRM Enterprise</span><span class="val">₹2,400</span><span class="bar"><span style="--w:29%"></span></span></li>
+            <li><span class="nm">Freshsales Pro</span><span class="val">₹3,239</span><span class="bar"><span style="--w:39%"></span></span></li>
+            <li><span class="nm">HubSpot Sales Hub Professional</span><span class="val">₹7,497<small>+ ₹1,25,000 onboarding</small></span><span class="bar"><span style="--w:91%"></span></span></li>
+            <li><span class="nm">Salesforce Pro Suite</span><span class="val">₹8,250</span><span class="bar"><span style="--w:100%"></span></span></li>
+          </ul>
+          <p class="fine">List prices from each vendor's India pricing page, November 2026. Vendors change prices, so check their sites before you buy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="faq-copy">
+        <h2 id="faq-title">Questions dealers ask</h2>
+        <p class="body">Short answers to what owners ask us most. If yours isn't here, ask below and we'll reply by email.</p>
+        <div class="ask" id="ask">
+          <h3>Ask us anything</h3>
+          <p>We usually reply within one working day.</p>
+          <form class="form" id="ask-form" action="/api/queries" method="post" data-api="/api/queries" data-track="FAQ question" data-success="Thanks. We'll reply to your email soon.">
+            <div class="field"><label for="ask-email">Your email</label><input id="ask-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+            <div class="field"><label for="ask-msg">Your question</label><textarea id="ask-msg" name="message" required maxlength="4000" rows="3"></textarea></div>
+            <div class="hp" aria-hidden="true"><label for="ask-web">Website</label><input id="ask-web" name="website" tabindex="-1" autocomplete="off"></div>
+            <div class="form-foot"><button class="btn btn-ink" type="submit">Send question</button><p class="status-msg" role="status"></p></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Which lead sources can I connect?</summary>
+          <p>IndiaMART, WhatsApp, Facebook and Instagram ads, JustDial, TradeIndia, website forms and your email inbox. On the free plan, start with IndiaMART or WhatsApp. Paid plans pull in leads from 3 sources.</p>
+        </details>
+        <details>
+          <summary>Is the free plan really free for life?</summary>
+          <p>Yes. Up to 25 leads a month, with no time limit and no trial that runs out. Move to a paid plan when you need more leads or more of your team on it.</p>
+        </details>
+        <details>
+          <summary>How does per-user pricing work?</summary>
+          <p>You pay per user, per month, and the plan sets how big your team can grow. On the 3-user plan that's ₹299 per user a month, or ₹248 when you pay yearly.</p>
+        </details>
+        <details>
+          <summary>How much do I save by paying yearly?</summary>
+          <p>Pay for 12 months on any paid plan and you get 17% off the total, AI analytics included. The 3-user plan comes to ₹248 per user a month.</p>
+        </details>
+        <details>
+          <summary>What does AI analytics add?</summary>
+          <p>It scores every lead hot, warm or cold, and tells you which leads are going cold and which salesperson dropped them. Add it to any paid plan.</p>
+        </details>
+        <details>
+          <summary>Is my team tracked through the day?</summary>
+          <p>No. Location is recorded once, when a salesperson checks in at a meeting, and matched to the customer's address. Nobody is tracked between meetings.</p>
+        </details>
+        <details>
+          <summary>How do AMC renewals on UPI AutoPay work?</summary>
+          <p>At installation, the customer approves a yearly UPI AutoPay mandate. Renewals then arrive on their own without a sales call, and the customer can cancel from their UPI app at any time.</p>
+        </details>
+        <details>
+          <summary>We already use Zoho or Excel. Can we switch?</summary>
+          <p>Yes. Book a 15-minute demo and bring a sample of your current leads. We'll show you how they come across and what your team's day looks like in Leadplane.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div>
+        <h2 id="start-title">Start with the leads you already get</h2>
+        <p>Connect IndiaMART or WhatsApp on the free plan and watch each lead arrive, get assigned and get followed up. Add your team and more sources when you're ready.</p>
+        <div class="actions">
+          <!-- Sign-up and demo links are set in assets/config.js -->
+          <a class="btn btn-ink" href="http://localhost:3005" data-signup>Start free</a>
+          <a class="btn btn-ghost" href="contact.html?topic=demo" data-demo>Book a demo</a>
+        </div>
+        <div class="demo-card" id="demo">
+          <p class="demo-mins" aria-hidden="true"><span><strong>15</strong><small>min</small></span></p>
+          <div>
+            <h3>Book a 15-minute demo call</h3>
+            <p>See a lead arrive from IndiaMART, get assigned and get followed up on WhatsApp, with time for your questions. Pick a slot that suits you.</p>
+          </div>
+          <a class="btn btn-ink" href="contact.html?topic=demo" data-demo data-track="Demo card: Pick a time">Pick a time</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Leadplane</a>
+        <p>Lead CRM and service desk for Indian dealers, from IndiaMART lead to AMC renewal.</p>
+        <a class="btn btn-ink btn-sm" href="contact.html?topic=demo" data-demo data-track="Footer: Book a demo">Book a 15-min demo</a>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <p class="foot-h">Product</p>
+          <ul>
+            <li><a href="#followup">Leads and follow-up</a></li>
+            <li><a href="#meetings">Meetings map</a></li>
+            <li><a href="#reports">Reports</a></li>
+            <li><a href="service.html">Service management</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#savings">Savings calculator</a></li>
+            <li><a href="#compare">Compare</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot-h">Company</p>
+          <ul>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html?topic=demo" data-demo>Book a demo call</a></li>
+            <li><a href="contact.html?topic=sales">Talk to sales</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot-h">Help</p>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#ask">Ask a question</a></li>
+            <li><a href="contact.html?topic=support">Support</a></li>
+            <!-- Replace with your real inbox -->
+            <li><a href="mailto:customerservice@leadplane.net">customerservice@leadplane.net</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Leadplane. Lead CRM and service desk for Indian dealers.</p>
+      <p>Made in India</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* Nav border */
+  var nav = document.querySelector('.nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Hero: leads arriving and being assigned ---------- */
+  var LEADS = [
+    { src: 'JustDial', time: '10:52 am', name: 'Deepa S, Rajajinagar', need: 'UPS backup for a small clinic', p: 'sana' },
+    { src: 'Instagram ad', time: '10:58 am', name: 'Arjun Nair, Koramangala', need: 'Service for an existing purifier', p: 'vikram' },
+    { src: 'Website', time: '11:03 am', name: 'Kavya Reddy, Indiranagar', need: 'Water softener for a 40-flat apartment', p: 'anita' },
+    { src: 'Facebook ad', time: '11:06 am', name: 'Mohammed Irfan, Hebbal', need: 'Rooftop solar for a 2BHK, around 3 kW', p: 'sana' },
+    { src: 'WhatsApp', time: '11:11 am', name: 'Sneha Kulkarni, HSR Layout', need: 'Price for a 1.5 ton inverter AC?', p: 'vikram' },
+    { src: 'IndiaMART', time: '11:14 am', name: 'Rahul Mehta, Whitefield', need: 'Needs RO purifiers for 3 office floors', p: 'anita' }
+  ];
+  var CALL_BY = ['11:07 am', '11:13 am', '11:18 am', '11:21 am', '11:26 am', '11:30 am'];
+  var PEOPLE = {
+    anita: { name: 'Anita', color: '#2A7D4F', ink: '#fff' },
+    vikram: { name: 'Vikram', color: '#3270B8', ink: '#fff' },
+    sana: { name: 'Sana', color: '#D98E1C', ink: '#24221D' }
+  };
+  var feed = $('feed'), toast = $('toast'), toastTitle = $('toast-title'), toastText = $('toast-text'), feedCount = $('feed-count');
+  var feedTimers = [];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function leadRow(l, assigned) {
+    var li = document.createElement('li');
+    li.className = 'lead';
+    li.innerHTML = '<div class="lead-clip"><div class="lead-inner"><div class="lead-main"><div class="lead-top"><span class="src">' + esc(l.src) + '</span><span>' + esc(l.time) + '</span></div><strong>' + esc(l.name) + '</strong><p>' + esc(l.need) + '</p></div>' +
+      (assigned ? '<span class="assign-pill assigned p-' + l.p + '">' + PEOPLE[l.p].name + '</span>' : '<span class="assign-pill">Assigning</span>') + '</div></div>';
+    return li;
+  }
+  function setToast(i) {
+    var l = LEADS[i];
+    toastTitle.textContent = 'WhatsApp to ' + PEOPLE[l.p].name;
+    toastText.textContent = 'New ' + l.src.replace(' ad', '') + ' lead: ' + l.name + '. Call before ' + CALL_BY[i] + '.';
+    toast.classList.remove('bump'); void toast.offsetWidth; toast.classList.add('bump');
+  }
+  function playFeed() {
+    feedTimers.forEach(clearTimeout); feedTimers = [];
+    feed.innerHTML = '';
+    var start = LEADS.length - 1;
+    if (reduce) {
+      for (var r = LEADS.length - 1; r >= LEADS.length - 4; r--) feed.appendChild(leadRow(LEADS[r], true));
+      setToast(LEADS.length - 1);
+      feedCount.textContent = LEADS.length + ' leads today, all assigned';
+      return;
+    }
+    for (var k = start - 1; k >= Math.max(0, start - 4); k--) feed.appendChild(leadRow(LEADS[k], true));
+    feedCount.textContent = start + ' leads today, all assigned';
+    toastTitle.textContent = 'WhatsApp to ' + PEOPLE[LEADS[start - 1].p].name;
+    toastText.textContent = 'New ' + LEADS[start - 1].src.replace(' ad', '') + ' lead: ' + LEADS[start - 1].name + '. Call before ' + CALL_BY[start - 1] + '.';
+    var t = 800;
+    for (var i = start; i < LEADS.length; i++) {
+      (function (i) {
+        feedTimers.push(setTimeout(function () {
+          var li = leadRow(LEADS[i], false);
+          li.classList.add('enter', 'fresh');
+          feed.insertBefore(li, feed.firstChild);
+          void li.offsetWidth;
+          li.classList.remove('enter');
+          feedCount.textContent = (i + 1) + ' leads today, 1 being assigned';
+          feedTimers.push(setTimeout(function () { while (feed.children.length > 4) feed.removeChild(feed.lastChild); }, 650));
+        }, t));
+        feedTimers.push(setTimeout(function () {
+          var pill = feed.firstChild.querySelector('.assign-pill');
+          pill.textContent = PEOPLE[LEADS[i].p].name;
+          pill.className = 'assign-pill assigned p-' + LEADS[i].p;
+          feedCount.textContent = (i + 1) + ' leads today, all assigned';
+          setToast(i);
+        }, t + 700));
+      })(i);
+      t += 1400;
+    }
+  }
+  /* ---------- Hero: one lead's journey from queue to dashboard to sale to service ---------- */
+  var jBody = $('j-body'), trav = $('traveler'), jTitle = $('j-title'), trackItems = all('#j-track li');
+  var scenes = { queue: $('scene-queue'), pipe: $('scene-pipe'), svc: $('scene-svc') };
+  var slots = {};
+  all('[data-slot]', jBody).forEach(function (s) { slots[s.getAttribute('data-slot')] = s; });
+  var travRect = null, travSlot = null;
+  function lakh(v) { return '₹' + v.toFixed(1) + 'L'; }
+
+  function rectOf(el) {
+    var r = el.getBoundingClientRect(), b = jBody.getBoundingClientRect();
+    return { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height };
+  }
+  function frame(r, s) {
+    return { transform: 'translate3d(' + r.x + 'px,' + r.y + 'px,0) scale(' + (s || 1) + ')', width: r.w + 'px', height: r.h + 'px' };
+  }
+  function place(r) {
+    var f = frame(r);
+    trav.style.transform = f.transform; trav.style.width = f.width; trav.style.height = f.height;
+    travRect = r;
+  }
+  function flyTo(el, dur) {
+    var from = travRect, to = rectOf(el);
+    travSlot = el;
+    place(to);
+    if (!from || !trav.animate) return;
+    var mid = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - 16, w: (from.w + to.w) / 2, h: (from.h + to.h) / 2 };
+    trav.animate([frame(from), frame(mid, 1.04), frame(to)], { duration: dur, easing: 'cubic-bezier(.65,0,.35,1)' });
+  }
+  function scene(name, title, step) {
+    Object.keys(scenes).forEach(function (k) { scenes[k].classList.toggle('on', k === name); });
+    if (title !== jTitle.textContent) {
+      jTitle.classList.add('swap');
+      setTimeout(function () { jTitle.textContent = title; jTitle.classList.remove('swap'); }, 220);
+    }
+    trackItems.forEach(function (li, i) { li.classList.toggle('on', i === step); li.classList.toggle('done', i < step); });
+  }
+  function say(title, text) {
+    toastTitle.textContent = title;
+    toastText.textContent = text;
+    toast.classList.remove('bump'); void toast.offsetWidth; toast.classList.add('bump');
+  }
+  function setNum(id, v, fmt) { var el = $(id); cancelAnimationFrame(el._raf); el._cur = v; el.textContent = fmt(v); }
+  function resetJourney() {
+    trav.className = 'traveler';
+    trav.setAttribute('data-layer', 'lead');
+    travRect = null; travSlot = null;
+    $('c-new').textContent = '12'; $('c-quote').textContent = '7'; $('c-won').textContent = '5';
+    setNum('j-open', 24.8, lakh); setNum('j-won', 46, fmtInt); setNum('j-rev', 36.8, lakh);
+    setNum('j-amc', 124800, inr);
+    $('j-units').textContent = '52 units on the service clock';
+  }
+
+  var STEPS = [
+    [0, function () { resetJourney(); scene('queue', 'New leads', 0); playFeed(); }],
+    // Rahul's lead has arrived and been assigned to Anita; lift his row out of the feed.
+    [2300, function () {
+      place(rectOf(feed.firstElementChild.querySelector('.lead-inner')));
+      trav.classList.add('show');
+    }],
+    [2650, function () {
+      feed.firstElementChild.querySelector('.lead-inner').style.visibility = 'hidden';
+      trav.classList.add('lifted');
+    }],
+    [2950, function () {
+      scene('pipe', 'Sales dashboard', 1);
+      trav.setAttribute('data-layer', 'deal');
+      flyTo(slots.new, 850);
+      say('WhatsApp to Anita', 'Meeting with Rahul Mehta at 4:00 pm, ITPL Road, Whitefield.');
+    }],
+    [4600, function () {
+      flyTo(slots.quote, 750);
+      $('c-new').textContent = '11'; $('c-quote').textContent = '8';
+      say('Anita: moved ahead', 'Quotation of ₹1.8 lakh sent to Rahul Mehta. Follow-up set for Thursday.');
+    }],
+    [6100, function () {
+      scene('pipe', 'Sales dashboard', 2);
+      flyTo(slots.won, 750);
+      $('c-quote').textContent = '7'; $('c-won').textContent = '6';
+    }],
+    [6800, function () {
+      trav.classList.add('won');
+      tween($('j-won'), 47, fmtInt); tween($('j-rev'), 38.6, lakh); tween($('j-open'), 23.0, lakh);
+      say('Won: ₹1.8 lakh', 'Rahul Mehta confirmed the order. Installation booked for Friday.');
+    }],
+    [8700, function () {
+      scene('svc', 'Service', 3);
+      trav.classList.remove('won');
+      trav.setAttribute('data-layer', 'unit');
+      flyTo(slots.svc, 850);
+    }],
+    [9600, function () {
+      trav.classList.add('amc');
+      tween($('j-amc'), 127200, inr);
+      $('j-units').textContent = '53 units on the service clock';
+      say('AMC on UPI AutoPay', 'Rahul approved ₹2,400 a year. First service due 3 Jun.');
+    }],
+    [11700, function () { trav.classList.remove('show'); }],
+    [12100, function () { J.t = 0; J.i = 0; }]
+  ];
+
+  var J = { t: 0, i: 0, last: 0, visible: true };
+  function tick() {
+    var now = Date.now(), dt = J.last ? Math.min(now - J.last, 200) : 0;
+    J.last = now;
+    if (J.visible && !document.hidden) {
+      J.t += dt;
+      while (J.i < STEPS.length && STEPS[J.i][0] <= J.t) { var fn = STEPS[J.i][1]; J.i++; fn(); }
+    }
+    setTimeout(tick, 50);
+  }
+  if (reduce) {
+    playFeed();
+  } else {
+    tick();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { J.visible = en[0].isIntersecting; }, { threshold: 0.2 }).observe($('journey'));
+    }
+    window.addEventListener('resize', function () { if (travSlot) place(rectOf(travSlot)); });
+  }
+
+  /* ---------- Chat helpers ---------- */
+  function chatKit(chat) {
+    var typing = null;
+    return {
+      scroll: function () { chat.scrollTo({ top: chat.scrollHeight, behavior: reduce ? 'auto' : 'smooth' }); },
+      remove: function () { if (typing) { typing.remove(); typing = null; } },
+      typing: function () {
+        this.remove();
+        typing = document.createElement('div');
+        typing.className = 'msg in typing';
+        typing.setAttribute('aria-hidden', 'true');
+        typing.innerHTML = '<span></span><span></span><span></span>';
+        chat.appendChild(typing);
+        this.scroll();
+      }
+    };
+  }
+
+  /* ---------- Follow-up: salesperson WhatsApp ---------- */
+  var fchat = $('fchat'), fkit = chatKit(fchat);
+  var fsteps = all('[data-step]', fchat);
+  var quick = $('quick'), quickBtns = all('button', quick);
+  var fchip = $('fchip'), fchipText = $('fchip-text'), freset = $('freset');
+  var FCHIP_DEFAULT = fchipText.textContent;
+  var ANSWERS = {
+    closed: { reply: "Marked as won. Rahul Mehta's installation is now on the service clock, with the first service due in 6 months.", chip: 'Rahul Mehta: won, service clock started' },
+    ahead: { reply: 'Moved to Quotation. Reminder set to follow up on Thursday at 11:00 am.', chip: 'Rahul Mehta: moved to Quotation' },
+    second: { reply: 'Second meeting noted. Send the date and time and a reminder will be set.', chip: 'Rahul Mehta: second meeting to be booked' }
+  };
+  var fplayed = false, dynamic = [];
+  quick.hidden = true;
+  function playFollow() {
+    if (fplayed) return;
+    fplayed = true;
+    if (reduce) {
+      fsteps.forEach(function (s) { s.classList.add('shown'); });
+      quick.hidden = false;
+      fchat.scrollTop = fchat.scrollHeight;
+      return;
+    }
+    var t = 800;
+    fsteps.forEach(function (s) {
+      var incoming = s.classList.contains('in');
+      if (incoming) { setTimeout(function () { fkit.typing(); }, t); t += 650; }
+      setTimeout(function () { fkit.remove(); s.classList.add('shown'); fkit.scroll(); }, t);
+      t += s.classList.contains('day') ? 450 : 1000;
+    });
+    setTimeout(function () { quick.hidden = false; quick.classList.add('shown'); fkit.scroll(); }, t);
+  }
+  function bubble(cls, html) {
+    var d = document.createElement('div');
+    d.className = 'msg ' + cls + ' shown';
+    d.innerHTML = html;
+    fchat.appendChild(d);
+    dynamic.push(d);
+    fkit.scroll();
+  }
+  quickBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = ANSWERS[b.dataset.answer];
+      quickBtns.forEach(function (x) { x.disabled = true; });
+      bubble('out', '<p>' + esc(b.textContent) + '</p><time>4:53 pm</time>');
+      var after = function () {
+        fkit.remove();
+        bubble('in', '<p>' + esc(a.reply) + '</p><time>4:53 pm</time>');
+        fchipText.textContent = a.chip;
+        fchip.classList.add('done');
+        freset.hidden = false;
+      };
+      if (reduce) { after(); return; }
+      setTimeout(function () { fkit.typing(); }, 350);
+      setTimeout(after, 1150);
+    });
+  });
+  freset.addEventListener('click', function () {
+    dynamic.forEach(function (d) { d.remove(); }); dynamic = [];
+    fkit.remove();
+    quickBtns.forEach(function (x) { x.disabled = false; });
+    fchipText.textContent = FCHIP_DEFAULT;
+    fchip.classList.remove('done');
+    freset.hidden = true;
+    quickBtns[0].focus();
+    fkit.scroll();
+  });
+
+  /* ---------- Meetings map ---------- */
+  var MEETINGS = [
+    { p: 'sana', who: 'Farhan Ali', area: 'Hebbal', x: 302, y: 116, time: '10:30 am', checkin: '10:38 am', dist: 35 },
+    { p: 'anita', who: 'Neha Joshi', area: 'Indiranagar', x: 398, y: 206, time: '11:30 am', checkin: '11:34 am', dist: 25 },
+    { p: 'vikram', who: 'Karan Bhat', area: 'HSR Layout', x: 404, y: 338, time: '12:00 pm', checkin: '12:03 pm', dist: 30 },
+    { p: 'sana', who: 'Lata Prakash', area: 'Rajajinagar', x: 214, y: 190, time: '1:00 pm', checkin: '1:04 pm', dist: 20 },
+    { p: 'anita', who: 'Priyanka Das', area: 'Marathahalli', x: 490, y: 246, time: '2:00 pm', checkin: '2:06 pm', dist: 60 },
+    { p: 'vikram', who: 'Siddharth Menon', area: 'Koramangala', x: 356, y: 290, time: '3:00 pm', checkin: '3:09 pm', dist: 55 },
+    { p: 'anita', who: 'Rahul Mehta', area: 'Whitefield', x: 574, y: 196, time: '4:00 pm', checkin: '4:07 pm', dist: 40 },
+    { p: 'sana', who: 'Nikhil Rao', area: 'Yelahanka', x: 296, y: 44, time: '5:00 pm', checkin: null },
+    { p: 'vikram', who: 'Rohit Jain', area: 'Electronic City', x: 452, y: 400, time: '5:30 pm', checkin: null }
+  ];
+  var pinsG = $('pins'), card = $('meet-card'), mapPanel = $('map-panel');
+  var NS = 'http://www.w3.org/2000/svg';
+  var selected = 6, filter = 'all';
+  MEETINGS.forEach(function (m, i) {
+    var person = PEOPLE[m.p];
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'pin');
+    g.setAttribute('transform', 'translate(' + m.x + ' ' + m.y + ')');
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', m.time + ', ' + m.who + ', ' + m.area + ', with ' + person.name + (m.checkin ? ', checked in' : ', upcoming'));
+    var filled = !!m.checkin;
+    g.innerHTML =
+      '<g class="pin-in" style="transition-delay:' + (i * 70) + 'ms">' +
+        '<circle class="halo" r="21" fill="' + person.color + '" fill-opacity=".2"/>' +
+        '<circle r="18" fill="transparent"/>' +
+        '<circle r="13" fill="' + (filled ? person.color : '#FFFCF6') + '" stroke="' + (filled ? '#FFFCF6' : person.color) + '" stroke-width="' + (filled ? 2 : 2.5) + '"/>' +
+        '<text text-anchor="middle" dy="4" fill="' + (filled ? person.ink : '#24221D') + '">' + person.name.charAt(0) + '</text>' +
+        (m.x > 540 ? '<text class="map-label" x="-19" dy="4" text-anchor="end">' : '<text class="map-label" x="19" dy="4">') + m.area + '</text>' +
+      '</g>';
+    g.addEventListener('click', function () { select(i); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); } });
+    pinsG.appendChild(g);
+  });
+  var pinEls = all('.pin', pinsG);
+  function renderCard() {
+    var m = MEETINGS[selected], person = PEOPLE[m.p];
+    card.innerHTML =
+      '<p class="mc-time"><i style="background:' + person.color + '"></i>' + m.time + ' with ' + person.name + '</p>' +
+      '<strong>' + esc(m.who) + ', ' + esc(m.area) + '</strong>' +
+      '<p class="mc-check"><svg aria-hidden="true"><use href="#geo"/></svg>' +
+      (m.checkin ? 'Checked in at ' + m.checkin + ', ' + m.dist + ' m from the address' : 'Upcoming. The check-in will be geo-tagged at the address.') + '</p>';
+    card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+  }
+  function paintPins() {
+    pinEls.forEach(function (g, i) {
+      var m = MEETINGS[i];
+      g.classList.toggle('dim', filter !== 'all' && m.p !== filter);
+      g.classList.toggle('sel', i === selected);
+    });
+  }
+  function select(i) { selected = i; paintPins(); renderCard(); }
+  all('.chip', mapPanel).forEach(function (c) {
+    c.addEventListener('click', function () {
+      filter = c.dataset.person;
+      all('.chip', mapPanel).forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      if (filter !== 'all' && MEETINGS[selected].p !== filter) {
+        for (var i = MEETINGS.length - 1; i >= 0; i--) { if (MEETINGS[i].p === filter && MEETINGS[i].checkin) { selected = i; break; } }
+        renderCard();
+      }
+      paintPins();
+    });
+  });
+  paintPins();
+  renderCard();
+  var ms = $('map-scroll');
+  function centerMap() { ms.scrollLeft = (ms.scrollWidth - ms.clientWidth) / 2; }
+  centerMap();
+
+  /* ---------- Dashboard ---------- */
+  var SERIES = [
+    { key: 'im', name: 'IndiaMART', color: '#2A7D4F' },
+    { key: 'wa', name: 'WhatsApp', color: '#D98E1C' },
+    { key: 'meta', name: 'Meta ads', color: '#3270B8' },
+    { key: 'oth', name: 'Other sources', color: '#B04A78' }
+  ];
+  var DATA = {
+    month: {
+      weeks: ['2 Nov', '9 Nov', '16 Nov', '23 Nov'],
+      im: [48, 52, 45, 58], wa: [22, 25, 28, 31], meta: [14, 18, 21, 19], oth: [9, 7, 11, 10],
+      kpi: { leads: 418, leadsSub: 'from 6 sources', fast: 97, meet: 136, meetSub: '92% checked in on site', won: 47, wonSub: '₹38.6 lakh in orders' },
+      heroes: [{ n: 'Anita Sharma', won: 18, val: '₹14.2 lakh' }, { n: 'Sana Khan', won: 16, val: '₹13.1 lakh' }, { n: 'Vikram Rao', won: 13, val: '₹11.3 lakh' }]
+    },
+    quarter: {
+      weeks: ['31 Aug', '7 Sep', '14 Sep', '21 Sep', '28 Sep', '5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov'],
+      im: [38, 41, 40, 44, 43, 46, 42, 47, 50, 48, 52, 45, 58],
+      wa: [12, 14, 13, 15, 17, 16, 19, 20, 21, 22, 25, 28, 31],
+      meta: [6, 8, 7, 9, 10, 12, 11, 13, 15, 14, 18, 21, 19],
+      oth: [7, 6, 8, 7, 9, 8, 10, 9, 8, 9, 7, 11, 10],
+      kpi: { leads: 1119, leadsSub: 'from 7 sources', fast: 95, meet: 352, meetSub: '90% checked in on site', won: 118, wonSub: '₹96.2 lakh in orders' },
+      heroes: [{ n: 'Sana Khan', won: 43, val: '₹35.4 lakh' }, { n: 'Anita Sharma', won: 41, val: '₹33.9 lakh' }, { n: 'Vikram Rao', won: 34, val: '₹26.9 lakh' }]
+    }
+  };
+  var period = 'month';
+  var chart = $('chart'), chartBox = $('chart-box'), tip = $('tip'), heroesEl = $('heroes');
+  $('legend').innerHTML = SERIES.map(function (s) { return '<span><i style="background:' + s.color + '"></i>' + s.name + '</span>'; }).join('');
+
+  function niceStep(x) {
+    var p = Math.pow(10, Math.floor(Math.log10(x))), r = x / p;
+    return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 2.5 ? 2.5 : r <= 5 ? 5 : 10) * p;
+  }
+  function roundTop(x, y, w, h, r) {
+    r = Math.min(r, h, w / 2);
+    return 'M' + x + ' ' + (y + h) + 'V' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r) + 'V' + (y + h) + 'Z';
+  }
+  var geom = null;
+  function drawChart(animate) {
+    var d = DATA[period];
+    var W = chart.clientWidth, H = 220, m = { l: 34, r: 4, t: 8, b: 26 };
+    var n = d.weeks.length;
+    var totals = d.weeks.map(function (_, i) { return SERIES.reduce(function (s, x) { return s + d[x.key][i]; }, 0); });
+    var max = Math.max.apply(null, totals);
+    var step = niceStep(max / 3), top = Math.ceil(max / step) * step;
+    var iw = W - m.l - m.r, ih = H - m.t - m.b, band = iw / n, bw = Math.min(24, band * 0.56);
+    var y = function (v) { return m.t + ih - (v / top) * ih; };
+    var s = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">';
+    for (var v = 0; v <= top; v += step) {
+      s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v === 0 ? '#CFC6B5' : '#ECE6D9') + '" stroke-width="1"/>';
+      s += '<text class="tick" x="' + (m.l - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+    }
+    var every = Math.max(1, Math.ceil(52 / band));
+    d.weeks.forEach(function (w, i) {
+      var cx = m.l + band * i + band / 2, x = cx - bw / 2, acc = 0;
+      s += '<g class="col" style="--d:' + (i * 35) + 'ms">';
+      var last = -1;
+      SERIES.forEach(function (ser, si) { if (d[ser.key][i] > 0) last = si; });
+      SERIES.forEach(function (ser, si) {
+        var val = d[ser.key][i];
+        if (!val) return;
+        var gap = acc === 0 ? 0 : 2;
+        var y0 = y(acc) - gap, y1 = y(acc + val);
+        acc += val;
+        var h = Math.max(0, y0 - y1);
+        if (si === last) s += '<path d="' + roundTop(x, y1, bw, h, 4) + '" fill="' + ser.color + '"/>';
+        else s += '<rect x="' + x + '" y="' + y1 + '" width="' + bw + '" height="' + h + '" fill="' + ser.color + '"/>';
+      });
+      s += '</g>';
+      if (i % every === 0 || i === n - 1 && n <= 5) s += '<text class="tick" x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle">' + w + '</text>';
+    });
+    d.weeks.forEach(function (w, i) {
+      s += '<rect class="hit" data-i="' + i + '" x="' + (m.l + band * i) + '" y="' + m.t + '" width="' + band + '" height="' + ih + '" tabindex="0" aria-label="Week of ' + w + ': ' + totals[i] + ' leads"/>';
+    });
+    s += '</svg>';
+    chart.innerHTML = s;
+    chart.classList.remove('grow');
+    if (animate && !reduce) { void chart.offsetWidth; chart.classList.add('grow'); }
+    geom = { m: m, band: band, totals: totals, y: y };
+    all('.hit', chart).forEach(function (r) {
+      var i = +r.getAttribute('data-i');
+      r.addEventListener('mouseenter', function () { showTip(i); });
+      r.addEventListener('focus', function () { showTip(i); });
+      r.addEventListener('mouseleave', hideTip);
+      r.addEventListener('blur', hideTip);
+    });
+    $('chart-table').innerHTML = '<caption>Leads per week by source</caption><tr><th>Week of</th>' + SERIES.map(function (x) { return '<th>' + x.name + '</th>'; }).join('') + '<th>Total</th></tr>' +
+      d.weeks.map(function (w, i) { return '<tr><td>' + w + '</td>' + SERIES.map(function (x) { return '<td>' + d[x.key][i] + '</td>'; }).join('') + '<td>' + totals[i] + '</td></tr>'; }).join('');
+  }
+  function showTip(i) {
+    var d = DATA[period];
+    tip.innerHTML = '<strong>Week of ' + d.weeks[i] + '</strong>' +
+      SERIES.slice().reverse().map(function (x) { return '<div><i style="background:' + x.color + '"></i>' + x.name + '<b>' + d[x.key][i] + '</b></div>'; }).join('') +
+      '<div class="tot">Total<b>' + geom.totals[i] + '</b></div>';
+    var chartLeft = chart.offsetLeft, chartTop = chart.offsetTop;
+    var cx = chartLeft + geom.m.l + geom.band * i + geom.band / 2;
+    var tw = tip.offsetWidth || 180;
+    var left = cx + 18;
+    if (left + tw > chartBox.clientWidth - 8) left = cx - tw - 18;
+    tip.style.left = Math.max(8, left) + 'px';
+    tip.style.top = (chartTop + Math.max(0, geom.y(geom.totals[i]) - 20)) + 'px';
+    tip.classList.add('on');
+  }
+  function hideTip() { tip.classList.remove('on'); }
+
+  function fmtInt(n) { return Math.round(n).toLocaleString('en-IN'); }
+  function tween(el, to, fmt) {
+    var from = typeof el._cur === 'number' ? el._cur : to;
+    cancelAnimationFrame(el._raf);
+    if (reduce || from === to) { el._cur = to; el.textContent = fmt(to); return; }
+    var t0 = performance.now(), dur = 500;
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el._cur = from + (to - from) * e;
+      el.textContent = fmt(el._cur);
+      if (k < 1) el._raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  function renderKpis() {
+    var k = DATA[period].kpi;
+    tween($('k-leads'), k.leads, fmtInt);
+    tween($('k-fast'), k.fast, function (v) { return Math.round(v) + '%'; });
+    tween($('k-meet'), k.meet, fmtInt);
+    tween($('k-won'), k.won, fmtInt);
+    $('k-leads-sub').textContent = k.leadsSub;
+    $('k-meet-sub').textContent = k.meetSub;
+    $('k-won-sub').textContent = k.wonSub;
+  }
+  function renderHeroes(animate) {
+    var h = DATA[period].heroes, max = h[0].won;
+    heroesEl.innerHTML = h.map(function (x, i) {
+      return '<li><span class="rank">' + (i + 1) + '</span><span class="nm">' + x.n + '</span><span class="val">' + x.won + ' won, ' + x.val + '</span><span class="bar"><span style="width:' + (x.won / max * 100) + '%"></span></span></li>';
+    }).join('');
+    heroesEl.classList.remove('swap');
+    if (animate && !reduce) { void heroesEl.offsetWidth; heroesEl.classList.add('swap'); }
+  }
+  var periodBtns = all('#dash .seg button');
+  periodBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.period === period) return;
+      period = b.dataset.period;
+      periodBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      hideTip(); drawChart(true); renderKpis(); renderHeroes(true);
+    });
+  });
+  renderKpis(); renderHeroes(false); drawChart(false);
+  if ('ResizeObserver' in window) {
+    var lastW = chart.clientWidth;
+    new ResizeObserver(function () { if (chart.clientWidth !== lastW) { lastW = chart.clientWidth; drawChart(false); } }).observe(chart);
+  }
+
+  /* ---------- Pricing: per user, AI add-on, yearly discount ---------- */
+  var YEARLY_DISCOUNT = 0.17;
+  var aiSwitch = $('ai-switch'), plansEl = $('plans'), paidPlans = all('.plan[data-seat]', plansEl);
+  var billingBtns = all('#billing button');
+  var aiOn = false, yearly = false;
+  function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+  paidPlans.forEach(function (p) { p.querySelector('.amt')._cur = +p.dataset.seat; });
+  function renderPrices() {
+    aiSwitch.setAttribute('aria-checked', aiOn ? 'true' : 'false');
+    plansEl.classList.toggle('ai-on', aiOn);
+    plansEl.classList.toggle('yearly', yearly);
+    billingBtns.forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.billing === 'yearly') === yearly ? 'true' : 'false'); });
+    var k = yearly ? 1 - YEARLY_DISCOUNT : 1;
+    paidPlans.forEach(function (p) {
+      var seat = Math.round(+p.dataset.seat * k), ai = Math.round(+p.dataset.ai * k);
+      var perUser = seat + (aiOn ? ai : 0);
+      tween(p.querySelector('.amt'), perUser, inr);
+      p.querySelector('.was').textContent = inr(+p.dataset.seat + (aiOn ? +p.dataset.ai : 0));
+      p.querySelector('.billed').textContent = yearly ? 'Billed yearly, 17% off' : 'Billed monthly';
+      p.querySelector('.addon').textContent = aiOn ? inr(seat) + ' plan + ' + inr(ai) + ' AI, per user' : 'Add AI for ' + inr(ai) + '/user/month';
+      p.querySelector('.btn').href = 'contact.html?topic=sales&plan=' + encodeURIComponent(p.querySelector('.plan-name').textContent) +
+        '&billing=' + (yearly ? 'yearly' : 'monthly') + (aiOn ? '&ai=1' : '');
+    });
+  }
+  aiSwitch.addEventListener('click', function () { aiOn = !aiOn; renderPrices(); });
+  $('ai-title').addEventListener('click', function () { aiSwitch.click(); });
+  billingBtns.forEach(function (b) {
+    b.addEventListener('click', function () { yearly = b.dataset.billing === 'yearly'; renderPrices(); });
+  });
+
+  /* ---------- Service tabs ---------- */
+  var tabs = all('#service [role="tab"]');
+  function selectTab(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      $(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+    if (t.id === 'tab-amc') approve();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var j;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      else return;
+      e.preventDefault();
+      selectTab(tabs[j], true);
+    });
+  });
+
+  var mandate = $('mandate');
+  function approve() {
+    if (mandate.classList.contains('pressing')) return;
+    if (reduce) { mandate.classList.add('pressing', 'approved'); return; }
+    setTimeout(function () { mandate.classList.add('pressing'); }, 600);
+    setTimeout(function () { mandate.classList.add('approved'); }, 1650);
+  }
+
+  /* Weekly technician assignment */
+  var assignBtn = $('assign'), pills = all('.board .assign-pill'), note = $('assign-note'), noteDefault = note.textContent;
+  assignBtn.addEventListener('click', function () {
+    if (assignBtn.dataset.state === 'done') {
+      pills.forEach(function (p) { p.textContent = 'Unassigned'; p.className = 'assign-pill'; });
+      assignBtn.textContent = 'Assign by area';
+      assignBtn.dataset.state = '';
+      note.textContent = noteDefault;
+      return;
+    }
+    assignBtn.disabled = true;
+    var gap = reduce ? 0 : 140;
+    pills.forEach(function (p, i) {
+      setTimeout(function () { p.textContent = p.dataset.tech; p.className = 'assign-pill assigned t-' + p.dataset.tech.toLowerCase(); }, i * gap);
+    });
+    setTimeout(function () {
+      var counts = {};
+      pills.forEach(function (p) { counts[p.dataset.tech] = (counts[p.dataset.tech] || 0) + 1; });
+      note.textContent = 'Sent on WhatsApp: ' + Object.keys(counts).map(function (n) { return n + ' ' + counts[n] + (counts[n] === 1 ? ' visit' : ' visits'); }).join(', ') + '.';
+      assignBtn.disabled = false;
+      assignBtn.textContent = 'Clear';
+      assignBtn.dataset.state = 'done';
+    }, pills.length * gap + 150);
+  });
+
+  /* OTP job closure */
+  var CODE = '4821';
+  var inputs = all('#otp input'), otp = $('otp'), closeBtn = $('close-job'), fillBtn = $('fill-code');
+  var msg = $('otp-msg'), job = $('job'), jobState = $('job-state'), log = $('log'), pending = $('pending');
+  var closed = false;
+  function code() { return inputs.map(function (i) { return i.value; }).join(''); }
+  function refresh() {
+    closeBtn.disabled = closed || code().length < 4;
+    otp.classList.remove('err');
+    if (!closed) { msg.className = 'status-msg'; msg.textContent = ''; }
+  }
+  inputs.forEach(function (inp, i) {
+    inp.addEventListener('input', function () {
+      inp.value = inp.value.replace(/\D/g, '').slice(-1);
+      if (inp.value && i < inputs.length - 1) inputs[i + 1].focus();
+      refresh();
+    });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Backspace' && !inp.value && i > 0) { e.preventDefault(); inputs[i - 1].value = ''; inputs[i - 1].focus(); refresh(); }
+      else if (e.key === 'ArrowLeft' && i > 0) inputs[i - 1].focus();
+      else if (e.key === 'ArrowRight' && i < inputs.length - 1) inputs[i + 1].focus();
+      else if (e.key === 'Enter') closeJob();
+    });
+    inp.addEventListener('paste', function (e) {
+      var d = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, '').slice(0, 4);
+      if (!d) return;
+      e.preventDefault();
+      inputs.forEach(function (x, j) { x.value = d[j] || ''; });
+      inputs[Math.min(d.length, inputs.length) - 1].focus();
+      refresh();
+    });
+    inp.addEventListener('focus', function () { inp.select(); });
+  });
+  function addLog(time, text, delay) {
+    setTimeout(function () {
+      if (!closed) return;
+      var li = document.createElement('li');
+      li.className = 'fresh';
+      li.innerHTML = '<time>' + time + '</time><span>' + text + '</span>';
+      log.appendChild(li);
+    }, delay);
+  }
+  function closeJob() {
+    if (closed || code().length < 4) return;
+    if (code() !== CODE) {
+      otp.classList.remove('err'); void otp.offsetWidth; otp.classList.add('err');
+      msg.className = 'status-msg err';
+      msg.textContent = "That code doesn't match. Ask Priya to read it from her WhatsApp message.";
+      return;
+    }
+    closed = true;
+    otp.classList.add('ok');
+    inputs.forEach(function (i) { i.disabled = true; });
+    closeBtn.disabled = true;
+    closeBtn.textContent = 'Job closed';
+    job.classList.add('closed');
+    jobState.textContent = 'Closed';
+    msg.className = 'status-msg ok';
+    msg.textContent = 'Job closed. Priya gets a completion message with the photo.';
+    fillBtn.textContent = 'Reset demo';
+    pending.hidden = true;
+    addLog('11:42 am', "Ramesh closed the job with Priya's code and 1 photo.", 0);
+    addLog('11:42 am', 'Next service for this unit set to 3 Jun.', reduce ? 0 : 380);
+  }
+  function resetJob() {
+    closed = false;
+    inputs.forEach(function (i) { i.value = ''; i.disabled = false; });
+    otp.classList.remove('ok', 'err');
+    closeBtn.textContent = 'Close job';
+    job.classList.remove('closed');
+    jobState.textContent = 'In progress';
+    fillBtn.textContent = "Use Priya's code";
+    all('.fresh', log).forEach(function (li) { li.remove(); });
+    pending.hidden = false;
+    refresh();
+  }
+  closeBtn.addEventListener('click', closeJob);
+  fillBtn.addEventListener('click', function () {
+    if (closed) { resetJob(); inputs[0].focus(); return; }
+    inputs.forEach(function (i) { i.value = ''; });
+    var gap = reduce ? 0 : 110;
+    CODE.split('').forEach(function (c, j) {
+      setTimeout(function () {
+        inputs[j].value = c;
+        inputs[j].classList.remove('tick'); void inputs[j].offsetWidth; inputs[j].classList.add('tick');
+        if (j === CODE.length - 1) { refresh(); closeBtn.focus(); }
+      }, j * gap);
+    });
+  });
+
+  /* ---------- Reveals ---------- */
+  function onReveal(el) {
+    if (el.id === 'followup-stage') playFollow();
+    if (el.id === 'map-panel') setTimeout(function () { all('.pin-in', pinsG).forEach(function (p) { p.style.transitionDelay = ''; }); }, 1400);
+    if (el.id === 'dash') { drawChart(true); }
+  }
+  var revealEls = all('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('in-view'); onReveal(el); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in-view');
+        onReveal(e.target);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
